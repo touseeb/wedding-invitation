@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- EDIT: names in title and description -->
+  <title>Ayesha &amp; Ali — Wedding Invitation</title>
+  <meta name="description" content="You are invited to the wedding of Ayesha and Ali.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f7f2ea;
+      --ink: #2e2a26;
+      --muted: #6f655b;
+      --accent: #8a6a3b;
+      --line: #d9cdb9;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 300 1.05rem/1.7 "Jost", system-ui, sans-serif;
+      text-align: center;
+    }
+    main { max-width: 40rem; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
+    h1, h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400; margin: 0; }
+    h1 { font-size: clamp(3rem, 12vw, 5.5rem); line-height: 1.05; }
+    h1 .amp { display: block; font-style: italic; color: var(--accent); font-size: .6em; margin: .2em 0; }
+    h2 { font-size: 2rem; margin-bottom: 1rem; }
+    .eyebrow { color: var(--muted); letter-spacing: .02em; margin: 0 0 2rem; }
+    .date { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.6rem; margin: 2rem 0 0; }
+    hr { border: 0; height: 1px; background: var(--line); width: 6rem; margin: 3.5rem auto; }
+    section p { margin: .25rem 0; }
+    .muted { color: var(--muted); }
+    .events { display: grid; gap: 2.5rem; }
+    @media (min-width: 36rem) { .events { grid-template-columns: 1fr 1fr; } }
+    .events h3 { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.5rem; font-weight: 600; margin: 0 0 .5rem; }
+    a { color: var(--accent); }
+    .button {
+      display: inline-block;
+      margin-top: 1.25rem;
+      padding: .8rem 2rem;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+    .button:hover, .button:focus-visible { background: var(--accent); color: var(--paper); }
+    footer { color: var(--muted); font-size: .9rem; padding-bottom: 3rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- EDIT: everything below is placeholder text -->
+    <header>
+      <p class="eyebrow">Together with their families</p>
+      <h1>Ayesha <span class="amp">&amp;</span> Ali</h1>
+      <p class="date">Saturday, 14 March 2027</p>
+      <p class="muted">Lahore, Pakistan</p>
+    </header>
+
+    <hr>
+
+    <section aria-labelledby="events-title">
+      <h2 id="events-title">The Celebrations</h2>
+      <div class="events">
+        <div>
+          <h3>Nikkah</h3>
+          <p>Friday, 13 March · 4:00 PM</p>
+          <p class="muted">Badshahi Mosque</p>
+          <p><a href="https://maps.google.com/?q=Badshahi+Mosque+Lahore">View map</a></p>
+        </div>
+        <div>
+          <h3>Reception</h3>
+          <p>Saturday, 14 March · 8:00 PM</p>
+          <p class="muted">Pearl Continental Hotel</p>
+          <p><a href="https://maps.google.com/?q=Pearl+Continental+Lahore">View map</a></p>
+        </div>
+      </div>
+    </section>
+
+    <hr>
+
+    <section aria-labelledby="rsvp-title">
+      <h2 id="rsvp-title">Kindly Reply</h2>
+      <p>Please let us know if you can join us by 1 February 2027.</p>
+      <a class="button" href="mailto:rsvp@example.com?subject=RSVP%20%E2%80%94%20Ayesha%20%26%20Ali">RSVP by email</a>
+    </section>
+  </main>
+
+  <footer>With love, Ayesha &amp; Ali</footer>
+</body>
+</html>
