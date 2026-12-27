@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anagha weds Sreehari, 25 April 2027, Thrissur</title>
+<meta name="description" content="Tap to open the door. With their families, Anagha and Sreehari invite you to their wedding in Thrissur.">
+<meta property="og:title" content="Anagha weds Sreehari">
+<meta property="og:description" content="25 April 2027, Thrissur. Tap to open your invitation.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ekalyanam.vercel.app/covers/tharavad.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4a2011">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%234a2011'/><path d='M16 5c-8 9-7 17 0 21c7-4 8-12 0-21z' fill='%23f5a637'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Elsie:wght@400;900&family=Manjari:wght@400;700&family=Noto+Serif+Malayalam:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../card.css">
+<style>
+:root { --cloth: #fdf8e9; --ink: #2f190d; --soft: #6b523d; --gold: #c8962e; --leaf: #14532f; --teak: #3a170a; --red: #a8192c; --focus: #a8192c; }
+body { background: var(--cloth) /*@weave*/; color: var(--ink); font: 400 18px/1.6 Manjari, "Noto Sans Malayalam", system-ui, sans-serif; }
+h1, h2, h3 { font-family: Elsie, Georgia, serif; font-weight: 400; line-height: 1.08; text-wrap: balance; }
+h2 { font-size: clamp(34px, 5vw, 52px); }
+.ml { font-family: "Noto Serif Malayalam", Manjari, serif; font-weight: 700; line-height: 1.55; }
+h2 .ml { display: block; margin-bottom: 6px; font-size: .5em; color: var(--red); }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+section { padding-block: clamp(44px, 6vw, 80px); }
+.zari { height: 40px; background: /*@kasavu*/ center/48px 40px repeat-x; }
+
+/* The door */
+.hero { --h: max(100svh, 600px); --w: min(100vw, 820px, max(460px, 100svh)); display: grid; grid-template-columns: 1fr var(--w) 1fr; justify-items: center; background: #4a2011 /*@plank*/; overflow: hidden; }
+/* Names and couple are separate rows, and the couple is sized from the row's height, so they cannot collide. */
+.gate { position: relative; grid-column: 2; display: grid; grid-template-rows: minmax(auto, 1fr) minmax(0, calc(var(--w) * 1.22)); width: var(--w); height: var(--h); overflow: hidden; perspective: 1500px; background: linear-gradient(#f7edcf, #fbe6b6 30%, #fbcf86 56%, #f6b463 66%); box-shadow: 0 0 50px #0009; }
+.view { position: relative; min-height: 0; }
+.view .scene { position: absolute; left: 50%; bottom: 0; translate: -50%; height: 100%; aspect-ratio: 1000/670; max-width: none; overflow: visible; }
+.hang { display: none; }
+@media (min-width: 1120px) { .hang { display: block; height: 62svh; max-width: 120px; } }
+.lintel { position: absolute; z-index: 4; inset: 0 0 auto; width: 100%; }
+.jamb { position: absolute; z-index: 3; inset: 0 auto 0 0; width: 6.4%; background: /*@jamb*/ center top/100% auto; box-shadow: 0 0 14px #0007; }
+.jamb + .jamb { inset: 0 0 0 auto; }
+.names { position: relative; z-index: 2; align-self: center; width: 74%; margin: 0 auto; padding: calc(var(--w) * .2) 0 1.4svh; text-align: center; }
+.names .om { font-size: 16px; color: var(--red); white-space: nowrap; }
+h1 { margin: 1.2svh 0; font-size: min(16vw, 8.4svh, 74px); line-height: .98; color: var(--teak); }
+h1 span { display: block; font-size: .44em; line-height: 1.15; color: var(--red); }
+.names .when { font-weight: 700; font-size: 18px; line-height: 1.35; }
+@media (min-width: 460px) { .names { padding-top: calc(var(--w) * .19); } h1 { display: flex; justify-content: center; align-items: baseline; gap: .24em; margin: .4svh 0; font-size: calc(var(--w) * .07); } }
+.door { display: none; }
+.js .door { display: block; position: absolute; z-index: 3; inset: 0 auto 0 0; width: 50%; transform-origin: 0 50%; transition: transform 1.9s cubic-bezier(.6, .02, .3, 1), visibility 0s 1.9s; box-shadow: 0 0 40px #0008; }
+.js .door.r { inset: 0 0 0 auto; transform-origin: 100% 50%; }
+.door svg { width: 100%; height: 100%; }
+.door.r svg { transform: scaleX(-1); }
+.open .door.l { transform: rotateY(-106deg); visibility: hidden; }
+.open .door.r { transform: rotateY(106deg); visibility: hidden; }
+.lock { display: none; }
+.js .lock { position: absolute; z-index: 5; left: 50%; top: 50%; translate: -50% -38%; display: grid; justify-items: center; gap: 10px; width: min(80%, 330px); padding: 0; border: 0; background: none; transition: opacity .5s, scale .6s, visibility 0s .6s; }
+.lock .m { position: relative; display: grid; place-items: center; width: 100%; filter: drop-shadow(0 8px 10px #000a); }
+.lock .m > * { grid-area: 1/1; } .lock .m svg { width: 100%; }
+.lock .m b { font: 400 clamp(24px, 7vw, 31px)/1 Elsie, serif; color: #ffe7a6; }
+.lock .t { padding: 9px 24px 6px; border-radius: 30px; background: var(--cloth); color: var(--teak); font-weight: 700; box-shadow: 0 4px 16px #000a; animation: nudge 2.2s ease-in-out infinite; }
+.lock .t .ml { display: block; font-size: 15px; color: var(--red); line-height: 1.5; }
+@keyframes nudge { 50% { translate: 0 5px; } }
+.lock:hover .m { scale: 1.03; }
+.open .lock { opacity: 0; scale: 1.35; visibility: hidden; }
+.js .names { opacity: 0; translate: 0 18px; transition: opacity 1.2s 1s, translate 1.2s 1s; }
+.open .names { opacity: 1; translate: 0 0; }
+.fl { transform-box: fill-box; transform-origin: 50% 100%; animation: flick 1.3s ease-in-out infinite alternate; }
+@keyframes flick { 0% { transform: scale(1, .94) rotate(-2deg); } 50% { transform: scale(.92, 1.08) rotate(2deg); } 100% { transform: scale(1.04, .98); } }
+.petal { position: absolute; z-index: 6; top: -20px; width: 13px; height: 17px; border-radius: 60% 60% 60% 8%; background: #fffdf2; box-shadow: inset -2px -3px 0 #ecdfb0; animation: fall 6s linear forwards; pointer-events: none; }
+@keyframes fall { to { transform: translate(60px, 108svh) rotate(560deg); } }
+
+/* Families */
+.invite { text-align: center; }
+.invite .call { max-width: 720px; margin: 0 auto; font-size: clamp(19px, 2.6vw, 27px); color: var(--red); text-wrap: balance; }
+.invite .en { max-width: 44ch; margin: 12px auto 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
+.pair figure { width: min(100%, 200px); margin: 0 auto 14px; padding: 6px; background: linear-gradient(120deg, #8b5d12, #f6dc8e, #c8962e, #8b5d12); border-radius: 105px 105px 12px 12px; }
+.pair figure svg { width: 100%; border-radius: 99px 99px 7px 7px; }
+.pair h2 { font-size: clamp(33px, 5vw, 46px); }
+.pair .ml { color: var(--red); font-size: 19px; }
+.pair p { line-height: 1.4; }
+.pair .house { display: block; margin-top: 4px; color: var(--soft); }
+.pair .lamp { display: none; }
+@media (min-width: 760px) { .pair { grid-template-columns: 1fr 130px 1fr; align-items: center; } .pair .lamp { display: block; width: 130px; } }
+
+/* Functions and countdown */
+.fun { background: var(--leaf); color: #f4f4dd; text-align: center; --focus: #ffe08a; }
+.clock { display: flex; justify-content: center; gap: 10px; margin: 18px auto 30px; }
+.clock div { width: min(23%, 104px); padding: 12px 2px 6px; background: linear-gradient(120deg, #a8741d, #e9bf5c 30%, #fff0b4 48%, #dca943 72%, #a8741d); color: #3a170a; border-radius: 8px; font-size: 16px; }
+.clock b { display: block; font: 900 clamp(28px, 4vw, 40px)/1 Elsie, serif; font-variant-numeric: tabular-nums; }
+.events { padding: 6px 20px 58px; background: var(--cloth) /*@weave*/; color: var(--ink); text-align: left; position: relative; }
+.events::after { content: ""; position: absolute; inset: auto 0 0; height: 40px; background: /*@kasavu*/ center/48px 40px repeat-x; }
+.event { display: grid; grid-template-columns: 64px 1fr; gap: 0 16px; padding: 20px 0 16px; line-height: 1.4; }
+.event + .event { border-top: 1.5px solid #d9c48f; }
+.event > svg { width: 64px; height: 60px; }
+.event h3 { font-size: 28px; }
+.event .ml { color: var(--red); font-size: 17px; }
+.event time { display: block; margin-top: 6px; font-weight: 700; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 16px 0; border: 1.5px solid var(--leaf); border-radius: 23px; color: var(--leaf); font-weight: 700; text-decoration: none; }
+.links a:hover { background: var(--leaf); color: #fff; }
+@media (min-width: 900px) { .events { display: grid; grid-template-columns: repeat(3, 1fr); padding: 28px 10px 68px; } .event { grid-template-columns: 1fr; justify-items: center; align-content: start; grid-template-rows: auto 1fr; padding: 6px 24px; text-align: center; } .event > svg { width: 96px; height: 84px; margin-bottom: 8px; } .event > div { display: flex; flex-direction: column; } .event .links { justify-content: center; margin-top: auto; padding-top: 14px; } .event + .event { border-top: 0; border-left: 1.5px solid #d9c48f; } }
+
+/* The leaf and the reply */
+.reply .wrap { display: grid; gap: 26px; }
+.reply .wrap > div { text-align: center; }
+.reply .lead { margin-top: 8px; }
+.ila { width: 100%; height: auto; margin: 18px 0 10px; filter: drop-shadow(0 10px 12px #2f190d44); cursor: pointer; touch-action: manipulation; }
+.dish { transform-box: fill-box; transform-origin: 50% 60%; transition: transform .5s cubic-bezier(.3, 1.8, .5, 1), opacity .3s; }
+.wait .dish { opacity: 0; transform: translateY(-60px) scale(.5); }
+.served .dish { transition-delay: calc(var(--i) * 110ms); }
+.dish.on { transform: scale(1.14); }
+.say { min-height: 4.4em; line-height: 1.45; }
+.say b { display: block; font: 400 25px/1.3 Elsie, "Noto Serif Malayalam", serif; }
+.next { min-height: 46px; padding: 6px 20px 2px; border: 1.5px solid var(--leaf); border-radius: 23px; background: none; color: var(--leaf); font-weight: 700; }
+form { display: grid; gap: 18px; padding: clamp(20px, 3vw, 34px); background: #fff; border-top: 12px solid var(--gold); box-shadow: 0 10px 34px #2f190d26; }
+label > span, legend { display: block; margin-bottom: 6px; font-weight: 700; }
+input[type=text], select { width: 100%; min-height: 50px; padding: 11px 14px 7px; border: 1.5px solid #a58a5b; border-radius: 6px; background: var(--cloth); color: var(--ink); }
+.picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.picks label { position: relative; display: grid; place-content: center; min-height: 58px; padding: 6px 4px 2px; border: 1.5px solid #a58a5b; border-radius: 6px; text-align: center; line-height: 1.2; cursor: pointer; }
+.picks small { font-size: 15px; }
+.picks label:has(:checked) { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.picks label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.picks input { position: absolute; opacity: 0; }
+form button { min-height: 56px; padding-top: 6px; border: 0; border-radius: 6px; background: var(--leaf); color: #fff; font-weight: 700; font-size: 20px; }
+form button:hover { background: #0c3a20; }
+@media (min-width: 900px) { .reply .wrap { grid-template-columns: 1.15fr 1fr; gap: 60px; align-items: center; } }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js'); if (location.hash === '#open') document.documentElement.classList.add('open');</script>
+<!--@defs-->
+<header class="hero">
+  <!--@hang-->
+  <div class="gate">
+    <div class="names">
+      <p class="om ml" lang="ml">॥ ശ്രീ ഗണേശായ നമഃ ॥</p>
+      <h1>Anagha <span>weds</span> Sreehari</h1>
+      <p class="when"><time datetime="2027-04-25">Sunday 25 April 2027</time><br>Thrissur</p>
+    </div>
+    <div class="view"><!--@day--></div>
+    <div class="door l"><!--@leafDoor--></div><div class="door r"><!--@leafDoor--></div>
+    <div class="jamb"></div><div class="jamb"></div>
+    <!--@lintel-->
+    <button class="lock" type="button"><span class="m"><!--@lock--><b>A &amp; S</b></span><span class="t"><span class="ml" lang="ml">വാതിൽ തുറക്കൂ</span>Tap to open the door</span></button>
+  </div>
+  <!--@hang-->
+</header>
+<div class="zari"></div>
+
+<main>
+<section class="invite"><div class="wrap">
+  <p class="call ml" lang="ml">ഞങ്ങളുടെ മക്കളുടെ വിവാഹത്തിൽ കുടുംബസമേതം പങ്കെടുത്ത് അനുഗ്രഹിക്കണമെന്ന് സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു</p>
+  <p class="en">Our children are getting married. Please come with your whole family and bless them.</p>
+  <div class="pair">
+    <div><figure><!--@her--></figure><p class="ml" lang="ml">അനഘ</p><h2>Anagha</h2><p>daughter of Radhika and Suresh Menon <span class="house">Ayyanthole, Thrissur</span></p></div>
+    <!--@lamp-->
+    <div><figure><!--@him--></figure><p class="ml" lang="ml">ശ്രീഹരി</p><h2>Sreehari</h2><p>son of Latha and Rajagopal Nair <span class="house">Tripunithura, Kochi</span></p></div>
+  </div>
+</div></section>
+
+<section class="fun"><div class="wrap">
+  <h2>Until the muhurtham</h2>
+  <div class="clock" data-to="2027-04-25T10:40+05:30"><div><b>--</b>days</div><div><b>--</b>hours</div><div><b>--</b>mins</div><div><b>--</b>secs</div></div>
+  <div class="events">
+    <article class="event"><!--@eEve--><div><p class="ml" lang="ml">കല്യാണത്തലേന്ന്</p><h3>The night before</h3>
+      <time datetime="2027-04-24T18:30+05:30">Saturday 24 April, 6:30 pm</time>Mylanchi, songs and dinner at Anagha’s house, Ayyanthole
+      <p class="links"><a href="https://maps.google.com/?q=Ayyanthole+Thrissur">Map</a><a data-start="2027-04-24T18:30+05:30" data-end="2027-04-24T22:30+05:30" data-title="The night before: Anagha and Sreehari" data-place="Ayyanthole, Thrissur">Calendar</a></p></div></article>
+    <article class="event"><!--@eThali--><div><p class="ml" lang="ml">താലികെട്ട്</p><h3>The wedding</h3>
+      <time datetime="2027-04-25T10:40+05:30">Sunday 25 April, muhurtham 10:40 am</time>Lulu Convention Centre, Puzhakkal, Thrissur. Sadya from 11:30.
+      <p class="links"><a href="https://maps.google.com/?q=Lulu+International+Convention+Centre+Thrissur">Map</a><a data-start="2027-04-25T10:15+05:30" data-end="2027-04-25T14:30+05:30" data-title="Wedding: Anagha and Sreehari" data-place="Lulu International Convention Centre, Thrissur">Calendar</a></p></div></article>
+    <article class="event"><!--@eBoat--><div><p class="ml" lang="ml">സ്വീകരണം</p><h3>Reception</h3>
+      <time datetime="2027-04-26T18:30+05:30">Monday 26 April, 6:30 pm</time>Dinner by the water at Bolgatty Palace, Kochi
+      <p class="links"><a href="https://maps.google.com/?q=Bolgatty+Palace+Kochi">Map</a><a data-start="2027-04-26T18:30+05:30" data-end="2027-04-26T22:00+05:30" data-title="Reception: Anagha and Sreehari" data-place="Bolgatty Palace, Kochi">Calendar</a></p></div></article>
+  </div>
+</div></section>
+
+<section class="reply" id="reply"><div class="wrap">
+  <div><h2><span class="ml" lang="ml">സദ്യ റെഡി, വരില്ലേ?</span>Shall we keep a leaf for you?</h2>
+    <div id="ila"><!--@sadya--></div>
+    <p class="say" aria-live="polite" id="say">Tap anything on the leaf to see what it is.</p>
+    <button class="next" type="button" id="next">Serve the next dish</button></div>
+  <form data-rsvp="Anagha and Sreehari, 25 April 2027" data-phone="">
+    <label><span>Your name</span><input type="text" name="Name" autocomplete="name" required></label>
+    <fieldset><legend>Coming on</legend><div class="picks">
+      <label><input type="checkbox" name="Coming on" value="Saturday, the night before">Saturday<small>Night before</small></label>
+      <label><input type="checkbox" name="Coming on" value="Sunday, wedding and sadya">Sunday<small>Wedding</small></label>
+      <label><input type="checkbox" name="Coming on" value="Monday, reception">Monday<small>Reception</small></label>
+    </div></fieldset>
+    <label><span>How many leaves?</span><select name="Guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6 or more</option><option>Sorry, we cannot come</option></select></label>
+    <button>Reply on WhatsApp</button>
+    <p role="status"></p>
+  </form>
+</div></section>
+</main>
+
+<footer>
+  <div class="zari"></div>
+  <p class="sample">A sample invitation. The people and dates are invented. <a href="../">See all cards</a></p>
+</footer>
+<script type="module" src="../card.js"></script>
+<script>
+const root = document.documentElement;
+document.querySelector('.lock').onclick = () => {
+  root.classList.add('open');
+  const gate = document.querySelector('.gate');
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('i');
+    p.className = 'petal';
+    p.style.cssText = `left:${Math.random() * 100}%;scale:${.6 + Math.random() * .7};animation-delay:${.6 + Math.random() * 4}s;animation-duration:${5 + Math.random() * 4}s`;
+    p.onanimationend = () => p.remove();
+    gate.append(p);
+  }
+};
+
+const clock = document.querySelector('.clock'), cells = clock.querySelectorAll('b'), to = new Date(clock.dataset.to);
+const tick = () => {
+  const s = Math.floor((to - Date.now()) / 1000);
+  if (s < 0) { clock.hidden = true; clock.previousElementSibling.textContent = 'Three days with us'; return; }
+  [s / 86400, s / 3600 % 24, s / 60 % 60, s % 60].forEach((n, i) => cells[i].textContent = String(Math.floor(n)).padStart(2, '0'));
+};
+tick(); setInterval(tick, 1000);
+
+const dishes = {
+  upperi: ['ഉപ്പേരി', 'Upperi', 'Banana chips. Officially a side. Usually finished before the rice arrives.'],
+  sharkkara: ['ശർക്കരവരട്ടി', 'Sharkkara varatti', 'Banana in jaggery and dry ginger. Take two, hide one.'],
+  inji: ['ഇഞ്ചിക്കറി', 'Inji curry', 'Ginger, tamarind and jaggery. They say it counts as a hundred curries.'],
+  achar: ['അച്ചാർ', 'Achar', 'Mango pickle from Ammamma’s bharani, opened for the occasion.'],
+  pachadi: ['പച്ചടി', 'Pachadi', 'Beetroot in curd and coconut. The pink one the children ask about.'],
+  thoran: ['തോരൻ', 'Thoran', 'Beans and fresh coconut, cooked just before serving.'],
+  avial: ['അവിയൽ', 'Avial', 'Every vegetable in the market, and they all get along.'],
+  olan: ['ഓലൻ', 'Olan', 'Ash gourd and red beans in coconut milk. Quiet, and very good.'],
+  kaalan: ['കാളൻ', 'Kaalan', 'Thick, sour and peppery, the Thrissur way.'],
+  erissery: ['എരിശ്ശേരി', 'Erissery', 'Pumpkin and beans under roasted coconut.'],
+  choru: ['ചോറും സാമ്പാറും', 'Choru and sambar', 'Parippu and ghee come first, then sambar, then rasam. Pace yourself.'],
+  pappadam: ['പപ്പടം', 'Pappadam', 'Crush it into the rice. Nobody is watching.'],
+  pazham: ['പഴം', 'Pazham', 'Keep it for the payasam and mash them together. Trust us.'],
+  payasam: ['പായസം', 'Payasam', 'Ada pradhaman and palada. The correct number of helpings is three.'],
+};
+const say = document.getElementById('say'), ila = document.getElementById('ila'), all = [...ila.querySelectorAll('.dish')];
+let at = -1;
+const serve = i => {
+  at = i % all.length;
+  ila.classList.remove('wait', 'served');
+  all.forEach((d, n) => d.classList.toggle('on', n === at));
+  const [ml, en, note] = dishes[all[at].id.slice(2)], name = document.createElement('b');
+  name.textContent = `${ml}  ${en}`;
+  say.replaceChildren(name, note);
+};
+document.getElementById('next').onclick = () => serve(at + 1);
+// Dishes are small on a phone, so a tap anywhere picks the nearest one.
+document.getElementById('leaf').onclick = e => {
+  const far = all.map(d => { const b = d.getBoundingClientRect(); return Math.hypot(b.x + b.width / 2 - e.clientX, b.y + b.height / 2 - e.clientY); });
+  serve(far.indexOf(Math.min(...far)));
+};
+if ('IntersectionObserver' in window) {
+  ila.classList.add('wait');
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { ila.classList.replace('wait', 'served'); o.disconnect(); } }, { threshold: .4 }).observe(ila);
+}
+</script>
+</body>
+</html>
