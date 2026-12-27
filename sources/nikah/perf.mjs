@@ -1,0 +1,14 @@
+import pw from '/home/touseeb/Desktop/motion-reel-kit/node_modules/playwright-core/index.js';
+const b=await pw.chromium.launch({executablePath:process.env.HOME+'/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell'});
+const page=process.argv[2]||'nikah';
+const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true}),p=await c.newPage(),s=await c.newCDPSession(p);
+await s.send('Emulation.setCPUThrottlingRate',{rate:4});await s.send('Performance.enable');
+const M=async()=>Object.fromEntries((await s.send('Performance.getMetrics')).metrics.map(m=>[m.name,m.value]));
+const t0=Date.now();await p.goto(`http://localhost:4173/cards/${page}.html`,{waitUntil:'networkidle'});console.log('load, 4x slower',Date.now()-t0,'ms');await p.waitForTimeout(1500);
+const rec=ms=>p.evaluate(ms=>new Promise(r=>{const g=[];let a=performance.now();const e=a+ms;requestAnimationFrame(function f(t){const n=performance.now();g.push(n-a);a=n;n<e?requestAnimationFrame(f):(g.sort((x,y)=>x-y),r({frames:g.length,median:+g[g.length>>1].toFixed(1),p95:+g[g.length*.95|0].toFixed(1),worst:+g.at(-1).toFixed(1)}))})}),ms);
+const L=async(n,f)=>{const a=await M();const r=await f();const z=await M();console.log(n,JSON.stringify(r),'main thread busy',((z.TaskDuration-a.TaskDuration)*1000|0)+'ms','layout',z.LayoutCount-a.LayoutCount)};
+await L('idle     ',()=>rec(2000));
+await L('lighting ',async()=>{const r=rec(6000);await p.evaluate(()=>document.querySelector('.lamp').click());return r});
+await L('scrolling',async()=>{const r=rec(4000);await p.evaluate(()=>{let y=0;const h=document.documentElement.scrollHeight;(function f(){scrollTo(0,y+=22);y<h&&requestAnimationFrame(f)})()});return r});
+await L('scroll again, first screen',async()=>{const r=rec(2500);await p.evaluate(()=>{let y=0,d=12;(function f(){scrollTo(0,y+=d);if(y>700)d=-12;y>=0&&requestAnimationFrame(f)})()});return r});
+await b.close();

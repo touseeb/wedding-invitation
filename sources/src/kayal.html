@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maya and Neil, 12 December 2027, Fort Kochi</title>
+<meta name="description" content="Maya and Neil are getting married in Fort Kochi. Tap to open the shutters and see your invitation.">
+<meta property="og:title" content="Maya and Neil are getting married">
+<meta property="og:description" content="12 December 2027, Fort Kochi. Tap to open your invitation.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ekalyanam.vercel.app/covers/kayal.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#124a50">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'><rect x='-16' y='-16' width='32' height='32' rx='7' fill='%23124a50'/><g fill='%23ea6aa4'><path id='p' d='M0 0C-10-4-8-11 0-13C8-11 10-4 0 0Z'/><use href='%23p' transform='rotate(120)'/><use href='%23p' transform='rotate(240)'/></g><circle r='2.500' fill='%23fff6d8'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400..800&family=Federo&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../card.css">
+<style>
+:root { --ink: #12363b; --soft: #44666a; --teal: #1d6a70; --deep: #124a50; --pink: #b3205f; --wall: #ecc271; --sky: #e6f3f1; --focus: #b3205f; }
+body { background: var(--sky); color: var(--ink); font: 400 18px/1.5 "Anek Malayalam", "Noto Sans Malayalam", system-ui, sans-serif; }
+h1, h2, h3 { font-family: Federo, "Anek Malayalam", Georgia, serif; font-weight: 400; line-height: 1.1; text-wrap: balance; }
+h2 { font-size: clamp(33px, 4.6vw, 50px); }
+.ml { font-family: "Anek Malayalam", "Noto Sans Malayalam", sans-serif; font-weight: 700; line-height: 1.5; }
+h2 .ml { display: block; margin-bottom: 2px; font-size: .52em; color: var(--pink); }
+.wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+section { padding-block: clamp(42px, 5.6vw, 76px); }
+.tiles { height: 44px; background: /*@tile*/ center/44px 44px repeat-x; }
+
+/* The shuttered door */
+.hero { --h: max(100svh, 600px); --w: min(100vw, max(860px, 90svh)); --l: clamp(32px, 5.4svh, 48px); --j: clamp(16px, 2.4svh, 26px); display: grid; grid-template-columns: 1fr var(--w) 1fr; overflow: hidden; background: linear-gradient(#0000 calc(100% - 54px), #b05a3f 0 calc(100% - 50px), #c97353 0), var(--wall); }
+/* Names and couple are separate rows; the couple is drawn inside whatever height the names leave, so they cannot collide. */
+.gate { position: relative; grid-column: 2; grid-row: 1; display: grid; grid-template-rows: auto minmax(0, 1fr); width: var(--w); height: var(--h); padding: var(--l) var(--j) 0; overflow: hidden; perspective: 1500px; background: linear-gradient(#b9dfe4, #dcefea 34%, #fdeedd 64%); box-shadow: 0 0 34px #6b3f1280; }
+.view { min-width: 0; min-height: 0; container-type: size; }
+.scene { width: 100%; height: 100%; overflow: visible; }
+/* Side scenery appears only once there is room for all of it, so nothing is ever half cut by the frame. */
+.w1, .w2, .w3 { display: none; }
+@container (min-aspect-ratio: 1.1) { .w1 { display: inline; } }
+@container (min-aspect-ratio: 1.47) { .w2 { display: inline; } }
+@container (min-aspect-ratio: 1.92) { .w3 { display: inline; } }
+.lintel, .jamb { position: absolute; z-index: 4; background: #fbf6ea; }
+.lintel { inset: 0 0 auto; height: var(--l); background: linear-gradient(#fffdf6 0 16%, #d9ceb6 0 20%, #fbf6ea 0 62%, #cfc3a8 0 66%, #fffdf6 0 88%, #b9ab8c 0); box-shadow: 0 5px 10px #0f3c4140; }
+.jamb { inset: var(--l) auto 0 0; width: var(--j); background: linear-gradient(90deg, #fffdf6 0 24%, #d9ceb6 0 30%, #fbf6ea 0 78%, #b9ab8c 0); }
+.jamb.r { inset: var(--l) 0 0 auto; scale: -1 1; }
+/* Outside .gate, so on wide screens the flowers spill onto the wall instead of being clipped. */
+.corner { position: relative; z-index: 5; grid-column: 2; grid-row: 1; align-self: start; width: clamp(112px, 21svh, 190px); pointer-events: none; overflow: visible; }
+.corner.r { justify-self: end; scale: -1 1; }
+.side { display: none; }
+@media (min-width: 1240px) { .side { display: block; align-self: end; width: min(100%, 28.75svh); height: var(--h); } .side.l { grid-column: 1; grid-row: 1; justify-self: end; } .side.r { grid-column: 3; grid-row: 1; justify-self: start; } }
+.names { position: relative; z-index: 2; padding: clamp(14px, 3svh, 34px) 8px clamp(14px, 2.4svh, 28px); text-align: center; }
+.names .ml { font-size: 17px; color: var(--pink); }
+h1 { margin: .1em 0 .14em; font-size: min(21vw, 10.6svh, 96px); line-height: .92; color: var(--deep); }
+h1 span { color: var(--pink); }
+.when { font-weight: 600; font-size: 19px; line-height: 1.35; }
+@media (min-width: 460px) { h1 { font-size: clamp(56px, 9.4svh, 96px); } h1 br { display: none; } .when br { display: none; } .when time::after { content: ", "; } }
+.door { display: none; }
+.js .door { position: absolute; z-index: 3; inset: 0 auto 0 0; width: 50%; display: grid; grid-template-rows: 1fr min(26%, 210px) 1fr; gap: 14px; padding: calc(var(--l) + 14px) 16px 16px calc(var(--j) + 14px); background: linear-gradient(90deg, #165960, #2a7f85 30%, #1f7077 80%, #0f444a); box-shadow: 0 0 30px #0007, inset -3px 0 #0b353a; transform-origin: 0 50%; transition: transform 1.9s cubic-bezier(.6, .02, .3, 1), visibility 0s 1.9s; }
+.js .door.r { inset: 0 0 0 auto; padding: calc(var(--l) + 14px) calc(var(--j) + 14px) 16px 16px; transform-origin: 100% 50%; background: linear-gradient(270deg, #165960, #2a7f85 30%, #1f7077 80%, #0f444a); box-shadow: 0 0 30px #0007, inset 3px 0 #0b353a; }
+.door i { position: relative; border: 4px solid; border-color: #0d3f45 #37939a #37939a #0d3f45; background: repeating-linear-gradient(#0b353a 0 3px, #3b969c 3px 5px, #247a80 5px 15px, #16575d 15px 21px); }
+.door i::after { content: ""; position: absolute; inset: 8px calc(50% - 5px); border-radius: 5px; background: linear-gradient(90deg, #1b6a71, #48a6ac, #155057); box-shadow: 2px 2px 3px #0006; }
+.door b { border: 4px solid; border-color: #0d3f45 #37939a #37939a #0d3f45; background: linear-gradient(135deg, #1b676d, #267b81); box-shadow: inset 0 0 0 9px #1d6b71, inset 0 0 0 11px #0f464c; }
+.door::before, .door::after { content: ""; position: absolute; z-index: 1; left: var(--j); width: 42px; height: 20px; border-radius: 0 10px 10px 0; background: radial-gradient(circle at 74% 50%, #7d5010 0 3px, #0000 3.5px), linear-gradient(#fff2c0, #e3b450 35%, #8a5a14); box-shadow: 0 2px 4px #0007; }
+.door::before { top: 22%; } .door::after { bottom: 18%; }
+.door.r::before, .door.r::after { left: auto; right: var(--j); scale: -1 1; }
+.open .door.l { transform: rotateY(-106deg); visibility: hidden; }
+.open .door.r { transform: rotateY(106deg); visibility: hidden; }
+.lock { display: none; }
+.js .lock { position: absolute; z-index: 6; left: 50%; top: calc(50% + var(--l) / 2); translate: -50% -74px; display: grid; justify-items: center; gap: 10px; width: min(84%, 320px); padding: 0; border: 0; background: none; transition: opacity .5s, scale .6s, visibility 0s .6s; }
+.lock .m { display: grid; place-items: center; width: 100%; filter: drop-shadow(0 7px 8px #0008); }
+.lock .m > * { grid-area: 1/1; } .lock .m svg { width: 100%; }
+.lock .m b { font: 400 36px/1 Federo, serif; color: var(--deep); }
+.lock .t { padding: 8px 24px 7px; border-radius: 8px; background: #fdfcf6; color: var(--ink); font-weight: 600; line-height: 1.35; box-shadow: 0 4px 14px #0008; animation: nudge 2.2s ease-in-out infinite; }
+.lock .t .ml { display: block; font-size: 15px; color: var(--pink); }
+@keyframes nudge { 50% { translate: 0 5px; } }
+.lock:hover .m { scale: 1.03; }
+.open .lock { opacity: 0; scale: 1.35; visibility: hidden; }
+.js .names { opacity: 0; translate: 0 18px; transition: opacity 1.2s 1s, translate 1.2s 1s; }
+.open .names { opacity: 1; translate: 0 0; }
+.fl { transform-box: fill-box; transform-origin: 50% 100%; animation: flick 1.3s ease-in-out infinite alternate; }
+@keyframes flick { 0% { transform: scale(1, .94) rotate(-2deg); } 50% { transform: scale(.92, 1.08) rotate(2deg); } 100% { transform: scale(1.04, .98); } }
+.petal { position: absolute; z-index: 6; top: -20px; width: 14px; height: 17px; border-radius: 70% 70% 70% 4%; background: #d4327e; box-shadow: inset -2px -3px 0 #b3205f; animation: fall 6s linear forwards; pointer-events: none; }
+@keyframes fall { to { transform: translate(60px, 108svh) rotate(560deg); } }
+
+/* Families */
+.invite { text-align: center; }
+.invite .call { max-width: 620px; margin: 0 auto; font-size: clamp(20px, 2.6vw, 28px); color: var(--pink); text-wrap: balance; }
+.invite .en { max-width: 44ch; margin: 8px auto 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 760px; margin: 28px auto 0; }
+.pair svg { width: min(100%, 290px); margin: 0 auto; }
+.pair h2 { font-size: clamp(36px, 5vw, 50px); line-height: 1; }
+.pair p { line-height: 1.35; }
+.pair .house { display: block; margin-top: 4px; color: var(--soft); }
+
+/* Countdown and events */
+.days { background: repeating-linear-gradient(#0b353a 0 3px, #1f6a70 3px 5px, #155158 5px 17px, #0f444a 17px 23px); color: #fdfcf6; text-align: center; --focus: #b3205f; }
+.days h2 { text-shadow: 0 2px 6px #04191c; }
+.clock { display: flex; justify-content: center; gap: clamp(13px, 1.8vw, 22px); margin: 20px auto 28px; }
+.clock div { width: min(22%, 124px); padding: 14px 0 10px; border: 3px solid var(--teal); outline: 4px solid #fdfcf6; outline-offset: -1px; border-radius: 50%; background: #fdfcf6; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.1; }
+.clock b { display: block; font: 400 clamp(27px, 3.8vw, 42px)/1.05 Federo, serif; font-variant-numeric: tabular-nums; }
+.events { padding: 4px 20px; border: 8px solid #fdfcf6; border-radius: 14px; outline: 0; box-shadow: inset 0 0 0 3px var(--teal), 0 10px 24px #04191c80; background: #fdfcf6; color: var(--ink); text-align: left; }
+.event { display: grid; grid-template-columns: 66px 1fr; gap: 0 16px; padding: 18px 0; line-height: 1.4; }
+.event + .event { border-top: 1.5px solid #b9d2cf; }
+.event > svg { width: 66px; height: 66px; }
+.event h3 { font-size: 27px; }
+.event .ml { color: var(--pink); font-size: 17px; }
+.event time { display: block; margin-top: 4px; font-weight: 700; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; padding: 2px 18px; border: 1.5px solid var(--teal); border-radius: 8px; color: var(--deep); font-weight: 600; text-decoration: none; }
+.links a:hover { background: var(--deep); color: #fff; }
+@media (min-width: 900px) { .events { display: grid; grid-template-columns: repeat(3, 1fr); padding: 26px 8px; } .event { grid-template-columns: 1fr; grid-template-rows: auto 1fr; justify-items: center; padding: 4px 24px; text-align: center; } .event > svg { width: 100px; height: 100px; margin-bottom: 8px; } .event > div { display: flex; flex-direction: column; } .event .links { justify-content: center; margin-top: auto; padding-top: 14px; } .event + .event { border-top: 0; border-left: 1.5px solid #b9d2cf; } }
+
+/* Food and reply */
+.reply { background: #fbe3de; }
+.reply .wrap { display: grid; gap: 24px; }
+.reply .wrap > div { text-align: center; }
+.food { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px auto 10px; max-width: 480px; }
+.food button { display: grid; justify-items: center; gap: 3px; padding: 7px 2px 6px; border: 2px solid #0000; border-radius: 12px; background: none; font-size: 16px; font-weight: 600; line-height: 1.2; }
+.food button svg { width: min(100%, 92px); transition: rotate .6s; }
+.food button:hover { background: #fff8; }
+.food button[aria-pressed=true] { background: #fff; border-color: var(--teal); }
+.food button[aria-pressed=true] svg { rotate: 40deg; }
+.say { min-height: 7.6em; line-height: 1.4; }
+.say b { display: block; font: 400 24px/1.3 Federo, "Anek Malayalam", serif; }
+.say small { display: block; font-size: 16px; font-weight: 600; color: var(--soft); }
+form { display: grid; gap: 16px; padding: clamp(20px, 3vw, 34px); border-radius: 14px; background: #fdfcf6; box-shadow: inset 0 0 0 5px #fdfcf6, inset 0 0 0 8px var(--teal), 0 10px 28px #7a2f2a33; }
+label > span, legend { display: block; margin-bottom: 5px; font-weight: 600; }
+input[type=text], select { width: 100%; min-height: 50px; padding: 9px 14px; border: 1.5px solid #6f9497; border-radius: 8px; background: #fff; color: var(--ink); }
+.picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.picks label { position: relative; display: grid; place-content: center; min-height: 58px; padding: 4px; border: 1.5px solid #6f9497; border-radius: 8px; background: #fff; text-align: center; line-height: 1.2; cursor: pointer; }
+.picks small { font-size: 15px; }
+.picks label:has(:checked) { background: var(--deep); border-color: var(--deep); color: #fff; }
+.picks label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.picks input { position: absolute; opacity: 0; }
+form button { min-height: 56px; border: 0; border-radius: 8px; background: var(--pink); color: #fff; font-weight: 700; font-size: 20px; }
+form button:hover { background: #8d164a; }
+@media (min-width: 900px) { .say { min-height: 6em; } .reply .wrap { grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; } }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js'); if (location.hash === '#open') document.documentElement.classList.add('open');</script>
+<!--@defs-->
+<header class="hero">
+  <!--@sideL-->
+  <div class="gate">
+    <div class="names">
+      <p class="ml" lang="ml">സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു</p>
+      <h1>Maya <span>&amp;</span><br> Neil</h1>
+      <p class="when"><time datetime="2027-12-12">Sunday 12 December 2027</time><br>Fort Kochi</p>
+    </div>
+    <div class="view"><!--@view--></div>
+    <div class="door l"><i></i><b></b><i></i></div><div class="door r"><i></i><b></b><i></i></div>
+    <div class="lintel"></div><div class="jamb"></div><div class="jamb r"></div>
+    <button class="lock" type="button"><span class="m"><!--@lock--><b>M &amp; N</b></span><span class="t"><span class="ml" lang="ml">തുറന്നു നോക്കൂ</span>Tap to open</span></button>
+  </div>
+  <!--@cornerL--><!--@cornerR-->
+  <!--@sideR-->
+</header>
+<div class="tiles"></div>
+
+<main>
+<section class="invite"><div class="wrap">
+  <p class="call ml" lang="ml">ഞങ്ങളുടെ വിവാഹത്തിലേക്ക് നിങ്ങളെ കുടുംബസമേതം സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു</p>
+  <p class="en">We are getting married, and we would love to have you and your family with us.</p>
+  <div class="pair">
+    <div><!--@her--><h2>Maya</h2><p>daughter of Beena and Shaji <span class="house">Kumbalangi, Kochi</span></p></div>
+    <div><!--@him--><h2>Neil</h2><p>son of Leena and Saji <span class="house">Nadakkavu, Kozhikode</span></p></div>
+  </div>
+</div></section>
+
+<section class="days"><div class="wrap">
+  <h2>Until the ceremony</h2>
+  <div class="clock" data-to="2027-12-12T11:00+05:30"><div><b>--</b>days</div><div><b>--</b>hours</div><div><b>--</b>mins</div><div><b>--</b>secs</div></div>
+  <div class="events">
+    <article class="event"><!--@eEve--><div><p class="ml" lang="ml">തലേന്ന്</p><h3>The evening before</h3>
+      <time datetime="2027-12-11T18:00+05:30">Saturday 11 December, 6&nbsp;pm</time>Music, snacks and dinner by the water at Maya’s house, Kumbalangi
+      <p class="links"><a href="https://maps.google.com/?q=Kumbalangi+Kochi">Map</a><a data-start="2027-12-11T18:00+05:30" data-end="2027-12-11T22:00+05:30" data-title="The evening before: Maya and Neil" data-place="Kumbalangi, Kochi">Calendar</a></p></div></article>
+    <article class="event"><!--@eDay--><div><p class="ml" lang="ml">ചടങ്ങും വിരുന്നും</p><h3>Ceremony and lunch</h3>
+      <time datetime="2027-12-12T11:00+05:30">Sunday 12 December, 11&nbsp;am</time>Calvathy Hall, Calvathy Road, Fort Kochi. Lunch from 12:30.
+      <p class="links"><a href="https://maps.google.com/?q=Calvathy+Road+Fort+Kochi">Map</a><a data-start="2027-12-12T11:00+05:30" data-end="2027-12-12T15:00+05:30" data-title="Ceremony and lunch: Maya and Neil" data-place="Calvathy Road, Fort Kochi">Calendar</a></p></div></article>
+    <article class="event"><!--@eRec--><div><p class="ml" lang="ml">സ്വീകരണം</p><h3>Reception</h3>
+      <time datetime="2027-12-18T18:30+05:30">Saturday 18 December, 6:30&nbsp;pm</time>Dinner with Neil’s family on Beach Road, Kozhikode
+      <p class="links"><a href="https://maps.google.com/?q=Beach+Road+Kozhikode">Map</a><a data-start="2027-12-18T18:30+05:30" data-end="2027-12-18T22:00+05:30" data-title="Reception: Maya and Neil" data-place="Beach Road, Kozhikode">Calendar</a></p></div></article>
+  </div>
+</div></section>
+
+<section class="reply" id="reply"><div class="wrap">
+  <div><h2><span class="ml" lang="ml">വിരുന്നിന് വരില്ലേ?</span>Come and eat with us</h2>
+    <p>Tap a plate to see what it is.</p>
+    <div class="food" id="food">
+      <button type="button" data-dish="appam"><!--@p_appam-->Appam</button>
+      <button type="button" data-dish="karimeen"><!--@p_karimeen-->Karimeen</button>
+      <button type="button" data-dish="biryani"><!--@p_biryani-->Biryani</button>
+      <button type="button" data-dish="roast"><!--@p_roast-->Chicken roast</button>
+      <button type="button" data-dish="porotta"><!--@p_porotta-->Porotta</button>
+      <button type="button" data-dish="avial"><!--@p_avial-->Avial</button>
+      <button type="button" data-dish="kappa"><!--@p_kappa-->Kappa</button>
+      <button type="button" data-dish="pudding"><!--@p_pudding-->Pudding</button>
+      <button type="button" data-dish="sulaimani"><!--@p_sulaimani-->Sulaimani</button>
+    </div>
+    <p class="say" aria-live="polite" id="say"></p></div>
+  <form data-rsvp="Maya and Neil, 12 December 2027" data-phone="">
+    <label><span>Your name</span><input type="text" name="Name" autocomplete="name" required></label>
+    <fieldset><legend>Coming on</legend><div class="picks">
+      <label><input type="checkbox" name="Coming on" value="11 December, the evening before">11 Dec<small>Evening before</small></label>
+      <label><input type="checkbox" name="Coming on" value="12 December, ceremony and lunch">12 Dec<small>Ceremony</small></label>
+      <label><input type="checkbox" name="Coming on" value="18 December, reception">18 Dec<small>Reception</small></label>
+    </div></fieldset>
+    <label><span>How many of you?</span><select name="Guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6 or more</option><option>Sorry, we cannot come</option></select></label>
+    <button>Reply on WhatsApp</button>
+    <p role="status"></p>
+  </form>
+</div></section>
+</main>
+
+<footer>
+  <div class="tiles"></div>
+  <p class="sample">A sample invitation. The people and dates are invented. <a href="../">See all cards</a></p>
+</footer>
+<script type="module" src="../card.js"></script>
+<script>
+const root = document.documentElement;
+document.querySelector('.lock').onclick = () => {
+  root.classList.add('open');
+  const gate = document.querySelector('.gate');
+  for (let i = 0; i < 22; i++) {
+    const p = document.createElement('i');
+    p.className = 'petal';
+    p.style.cssText = `left:${Math.random() * 100}%;scale:${.6 + Math.random() * .7};animation-delay:${.6 + Math.random() * 4}s;animation-duration:${5 + Math.random() * 4}s`;
+    p.onanimationend = () => p.remove();
+    gate.append(p);
+  }
+};
+
+const clock = document.querySelector('.clock'), cells = clock.querySelectorAll('b'), to = new Date(clock.dataset.to);
+const tick = () => {
+  const s = Math.floor((to - Date.now()) / 1000);
+  if (s < 0) { clock.hidden = true; clock.previousElementSibling.textContent = 'When and where'; return; }
+  [s / 86400, s / 3600 % 24, s / 60 % 60, s % 60].forEach((n, i) => cells[i].textContent = String(Math.floor(n)).padStart(2, '0'));
+};
+tick(); setInterval(tick, 1000);
+
+const dishes = {
+  appam: ['അപ്പവും സ്റ്റൂവും', 'Appam and stew', 'Vegetarian, or with chicken', 'Crisp lace outside, soft in the middle. Two pots of stew, clearly labelled.'],
+  karimeen: ['കരിമീൻ പൊള്ളിച്ചത്', 'Karimeen pollichathu', 'Fish', 'Pearl spot in masala, wrapped in a banana leaf and roasted. You get to unwrap it.'],
+  biryani: ['ചിക്കൻ ബിരിയാണി', 'Chicken biryani', 'Chicken', 'The Kozhikode kind. Neil’s family is bringing the cook, and an opinion.'],
+  roast: ['കോഴി റോസ്റ്റ്', 'Nadan chicken roast', 'Chicken', 'Shallots, pepper and coconut slivers. The gravy is why there is extra porotta.'],
+  porotta: ['പൊറോട്ട', 'Porotta', 'Vegetarian', 'Hot, flaky and beaten by hand. Nobody is counting yours.'],
+  avial: ['അവിയൽ', 'Avial', 'Vegetarian', 'Every vegetable in the market, in coconut and curd.'],
+  kappa: ['കപ്പയും ചമ്മന്തിയും', 'Kappa and chammanthi', 'Vegetarian', 'Tapioca with a very red chutney. Start with a little.'],
+  pudding: ['ഇളനീർ പുഡ്ഡിംഗ്', 'Tender coconut pudding', 'Vegetarian', 'The children will find it first. Be quick.'],
+  sulaimani: ['സുലൈമാനി', 'Sulaimani', 'Vegetarian', 'Black tea with lemon and cardamom. Take one and sit with us for a while.'],
+};
+const say = document.getElementById('say'), plates = document.querySelectorAll('#food button');
+plates.forEach(b => {
+  b.ariaPressed = false;
+  b.onclick = () => {
+    plates.forEach(x => x.ariaPressed = x === b);
+    const [ml, en, kind, note] = dishes[b.dataset.dish], name = document.createElement('b'), small = document.createElement('small');
+    name.textContent = `${ml}  ${en}`;
+    small.textContent = kind;
+    say.replaceChildren(name, small, note);
+  };
+});
+plates[0].click();
+</script>
+</body>
+</html>

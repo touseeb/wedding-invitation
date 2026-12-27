@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nila and Roshan, 14 November 2027, Kozhikode</title>
+<meta name="description" content="The Kalyanam Fast Passenger is on its way. Ring the bell to stop the bus and open your wedding invitation from Nila and Roshan.">
+<meta property="og:title" content="Nila and Roshan are getting married">
+<meta property="og:description" content="Sunday 14 November 2027, Kozhikode. Ring the bell to stop the bus.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ekalyanam.vercel.app/covers/bus.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#c4281b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23c4281b'/><rect x='6' y='7' width='20' height='10' rx='2' fill='%23fff0cf'/><circle cx='10' cy='23' r='3' fill='%23ffc021'/><circle cx='22' cy='23' r='3' fill='%23ffc021'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;700&family=Baloo+Chettan+2:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../card.css">
+<style>
+:root { --red: #c4281b; --deep: #8e170f; --cream: #fff0cf; --yellow: #ffc021; --navy: #17243f; --road: #2f333d; --focus: #17243f; }
+body { background: var(--cream); color: var(--navy); font: 400 18px/1.5 "Anek Malayalam", system-ui, sans-serif; }
+h1, h2, h3, .sign { font-family: "Baloo Chettan 2", "Anek Malayalam", sans-serif; font-weight: 800; line-height: 1.1; text-wrap: balance; }
+h2 { font-size: clamp(32px, 4.6vw, 50px); }
+.wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+section { padding-block: clamp(32px, 5vw, 68px); }
+.stripe { height: 24px; background: linear-gradient(var(--red) 10px, var(--cream) 10px 14px, var(--yellow) 14px 20px, var(--cream) 20px 22px, var(--navy) 22px); }
+
+/* The stop. Bell, words and bus are separate rows, and the bus is sized from its row, so they cannot collide. */
+.hero { display: grid; grid-template-rows: 116px minmax(auto, 1fr) minmax(0, 115.6vw); height: max(100svh, 600px); overflow: hidden; background: linear-gradient(#6fc3de, #b5e2e6 40%, #fdf0cf 62%); }
+.rail { position: relative; z-index: 3; background: radial-gradient(circle, #8b979e 3px, #0000 3.5px) 0 0/44px 20px repeat-x, linear-gradient(#f7e6bd 20px, var(--red) 20px 26px, #0000 26px), repeating-linear-gradient(115deg, var(--red) 0 9px, #fff 9px 13px) 0 36px/100% 6px no-repeat; }
+.bell { position: absolute; left: 50%; top: 36px; width: 66px; height: 80px; margin-left: -33px; transform-origin: 50% 0; }
+.words { position: relative; z-index: 2; display: grid; justify-items: center; align-items: center; padding: 6px 16px 12px; text-align: center; }
+.words > * { grid-area: 1/1; }
+h1 { font-size: min(13vw, 8.6svh, 84px); line-height: 1; color: var(--red); text-shadow: 2px 2px 0 #fff, 4px 4px 0 var(--yellow); white-space: nowrap; }
+.names p { font-size: 20px; line-height: 1.35; }
+.names .when { margin-top: 4px; font-weight: 700; }
+.call { display: none; }
+.js .call { display: grid; margin-top: -10px; justify-items: center; align-content: start; align-self: start; padding: 0; border: 0; background: none; transition: opacity .35s, visibility 0s .35s; }
+.call i { width: 6px; height: clamp(14px, 4svh, 44px); background: repeating-linear-gradient(115deg, var(--red) 0 6px, #fff 6px 9px); }
+.call .plate { display: block; padding: 13px 26px 9px; border: 3px solid var(--navy); border-radius: 12px; background: var(--yellow); box-shadow: 0 5px 0 var(--navy); animation: tug 2.4s ease-in-out infinite; }
+.call .sign { display: block; font-size: min(27px, 6.8vw); }
+.call small { display: block; font-size: 18px; font-weight: 700; }
+.call:hover .plate { background: #ffd25c; }
+@keyframes tug { 0%, 60%, 100% { translate: 0 0; } 75% { translate: 0 6px; } }
+.js .names { visibility: hidden; opacity: 0; translate: 0 14px; transition: opacity .7s 1.2s, translate .7s 1.2s, visibility 0s 1.2s; }
+.open .names { visibility: visible; opacity: 1; translate: 0 0; }
+.open .call { opacity: 0; visibility: hidden; }
+.view { position: relative; min-height: 0; }
+.view svg { position: absolute; left: 50%; bottom: 0; translate: -50%; height: 100%; aspect-ratio: 744/860; max-width: none; overflow: visible; }
+/* 38.4% is the horizon, so the bus grows out of the end of the road. */
+.bus { transform-origin: 50% 38.4%; }
+.js .bus { transform: scale(.2); transition: transform 2.1s cubic-bezier(.55, 0, .2, 1.02); }
+.open .bus { transform: none; }
+.open .bell { animation: ring 1.5s ease-out; }
+@keyframes ring { 0%, 100% { transform: rotate(0); } 10% { transform: rotate(26deg); } 28% { transform: rotate(-21deg); } 46% { transform: rotate(14deg); } 64% { transform: rotate(-8deg); } 82% { transform: rotate(3deg); } }
+.wave { transform-box: fill-box; transform-origin: 6% 100%; }
+.open .wave { animation: wave .42s ease-in-out 14 alternate; }
+@keyframes wave { from { transform: rotate(-5deg); } to { transform: rotate(9deg); } }
+
+/* Crew */
+.crew { text-align: center; }
+.crew .ml { max-width: 30ch; margin: 0 auto; font-weight: 700; font-size: clamp(20px, 2.6vw, 26px); line-height: 1.5; color: var(--red); text-wrap: balance; }
+.crew .en { margin: 6px auto 0; max-width: 44ch; }
+.passes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 760px; margin: 26px auto 0; }
+.pass { display: grid; grid-template-rows: auto auto 1fr; border: 2.5px solid var(--navy); border-radius: 14px; background: #fff; overflow: hidden; }
+.pass .sign { padding: 7px 6px 4px; background: var(--navy); color: #fff; font-size: 19px; }
+.pass > svg { width: 100%; height: auto; aspect-ratio: 116/118; }
+.pass > div { padding: 12px 10px 14px; line-height: 1.35; }
+.pass h2 { font-size: 34px; color: var(--red); }
+.pass .joke { margin-top: 8px; padding-top: 8px; border-top: 2px dashed #b9a77d; }
+.rules { display: grid; gap: 10px; margin-top: 22px; }
+.rules li { padding: 11px 12px 9px; border-radius: 10px; background: var(--red); color: #fff; line-height: 1.35; }
+.rules .sign { display: block; color: var(--yellow); font-size: 19px; line-height: 1.3; }
+@media (min-width: 760px) { .pass { grid-template-columns: 170px 1fr; grid-template-rows: auto 1fr; text-align: left; } .pass .sign { grid-column: 1/-1; padding-left: 14px; } .pass > svg { height: 100%; aspect-ratio: auto; } .pass > div { padding: 14px 16px; } .passes { max-width: none; gap: 24px; } .rules { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+
+/* Route */
+.route { background: var(--road); color: #fff; --focus: #ffc021; }
+.route h2 { text-align: center; }
+.clock { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 440px; margin: 14px auto 28px; padding: 12px 8px 8px; border: 4px solid #5b636f; border-radius: 10px; background: #0d0f13; color: #ffb52b; text-align: center; font-size: 16px; line-height: 1.3; }
+.clock b { display: block; font: 800 clamp(32px, 4vw, 42px)/1 "Baloo Chettan 2", sans-serif; font-variant-numeric: tabular-nums; }
+.stops { position: relative; display: grid; gap: 16px; }
+.stops::before { content: ""; position: absolute; left: 17px; top: 20px; bottom: 40px; width: 6px; background: repeating-linear-gradient(var(--yellow) 0 20px, #0000 20px 34px); }
+.stop { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: 14px; }
+.stop > b { display: grid; place-content: center; width: 40px; height: 40px; margin-top: 16px; padding-top: 3px; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 0 7px var(--road); color: var(--navy); font: 800 22px/1 "Baloo Chettan 2", sans-serif; }
+.board { display: grid; grid-template-columns: 1fr 62px; gap: 0 10px; padding: 14px 16px 16px; border-radius: 12px; background: #fff8e6; color: var(--navy); line-height: 1.38; }
+.board > svg { width: 62px; height: 56px; }
+.board .ml { color: var(--red); font-weight: 700; font-size: 17px; }
+.board h3 { font-size: 23px; }
+.board .info, .board .joke, .links { grid-column: 1/-1; }
+.board time { display: block; margin-top: 4px; font-weight: 700; }
+.board .joke { margin-top: 6px; color: #7a1d14; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; padding: 3px 18px 0; border-radius: 8px; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; }
+.links a:hover { background: var(--red); }
+.board { --focus: #c4281b; }
+@media (min-width: 900px) {
+  .stops { grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .stops::before { left: 16%; right: 16%; top: 17px; bottom: auto; width: auto; height: 6px; background: repeating-linear-gradient(90deg, var(--yellow) 0 26px, #0000 26px 44px); }
+  .stop { grid-template-columns: 1fr; grid-template-rows: auto 1fr; justify-items: center; gap: 18px; }
+  .stop > b { margin-top: 0; box-shadow: 0 0 0 14px var(--road); }
+  .board h3 { font-size: 28px; }
+  .board { width: 100%; grid-template-rows: auto auto 1fr auto; }
+  .links { align-self: end; }
+}
+
+/* Ticket */
+.reply { background: var(--red); color: #fff; --focus: #ffc021; }
+.reply .wrap { display: grid; gap: 18px; }
+.reply .wrap > div { text-align: center; }
+.reply p.lead { margin-top: 6px; }
+.kit { width: min(100%, 210px); height: auto; margin: 10px auto 0; }
+.ticket { position: relative; display: grid; gap: 14px; padding: 28px 20px 26px; color: #4a0f1c; --focus: #17243f; background: radial-gradient(circle at 50% 0, var(--red) 6px, #0000 6.6px) 0 0/22px 12px repeat-x, radial-gradient(circle at 50% 100%, var(--red) 6px, #0000 6.6px) 0 100%/22px 12px repeat-x, #f9c3cd; }
+.ticket header { padding: 0 44px 8px 0; border-bottom: 2.5px solid #a93a52; line-height: 1.25; }
+.ticket header .sign { display: block; font-size: 22px; color: var(--deep); }
+/* The hole the conductor punches when the reply is sent. */
+.ticket::after { content: ""; position: absolute; right: 22px; top: 32px; width: 30px; height: 30px; border-radius: 50%; border: 2.5px dashed #a93a52; }
+.ticket.punched::after { border: 0; background: var(--red); box-shadow: inset 2px 3px 0 #0004; animation: punch .35s ease-out; }
+@keyframes punch { from { transform: scale(2.2); opacity: 0; } }
+label > span, legend { display: block; padding: 0; margin-bottom: 4px; font-weight: 700; }
+input[type=text], select { width: 100%; min-height: 48px; padding: 9px 12px 6px; border: 2px solid #a93a52; border-radius: 4px; background: #fff3f5; color: #2c0a12; }
+.picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.picks label { position: relative; display: grid; justify-items: center; align-content: center; gap: 5px; min-height: 92px; padding: 8px 2px 5px; border: 2px solid #a93a52; border-radius: 4px; text-align: center; line-height: 1.15; cursor: pointer; }
+.picks label::before { content: ""; width: 24px; height: 24px; border-radius: 50%; border: 2px dashed #a93a52; }
+.picks label:has(:checked) { background: #fbdbe1; }
+.picks label:has(:checked)::before { border: 0; background: var(--red); box-shadow: inset 2px 3px 0 #0004; }
+.picks label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.picks input { position: absolute; opacity: 0; }
+.picks small { display: block; font-size: 15px; }
+.ticket button { min-height: 54px; padding-top: 5px; border: 0; border-radius: 6px; background: var(--navy); color: #fff; font-weight: 700; font-size: 20px; }
+.ticket button:hover { background: #0b1326; }
+.ticket .fine { font-size: 16px; line-height: 1.3; text-align: center; }
+.ticket [role=status]:empty { display: none; }
+@media (min-width: 900px) { .reply .wrap { grid-template-columns: 1fr 1.05fr; gap: 60px; align-items: center; } .kit { width: min(100%, 420px); margin-top: 26px; } .ticket { padding-inline: 30px; } }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js'); if (location.hash === '#open') document.documentElement.classList.add('open');</script>
+<!--@defs-->
+<header class="hero">
+  <div class="rail"><!--@bell--></div>
+  <div class="words">
+    <div class="names">
+      <h1>Nila &amp; Roshan</h1>
+      <p>are getting married</p>
+      <p class="when"><time datetime="2027-11-14">Sunday 14 November 2027</time><br>Kozhikode</p>
+    </div>
+    <button class="call" type="button"><i></i><span class="plate"><span class="sign" lang="ml">ഒറ്റ ബെൽ അടിക്കൂ</span><small>Ring once to stop the bus</small></span></button>
+  </div>
+  <div class="view"><!--@road--><!--@bus--></div>
+</header>
+<div class="stripe"></div>
+
+<main>
+<section class="crew"><div class="wrap">
+  <p class="ml" lang="ml">ഞങ്ങളുടെ വിവാഹത്തിലേക്ക് നിങ്ങളെ കുടുംബസമേതം സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു</p>
+  <p class="en">We are getting married. Please come, and bring the family.</p>
+  <div class="passes">
+    <article class="pass"><p class="sign">Driver</p><!--@her--><div><h2>Nila</h2><p>daughter of Beena and Babu, Kozhikode</p><p class="joke">Has never asked for directions. This is how we saw Coimbatore.</p></div></article>
+    <article class="pass"><p class="sign">Conductor</p><!--@him--><div><h2>Roshan</h2><p>son of Suja and Saji, Alappuzha</p><p class="joke">Has been two minutes away since 2019.</p></div></article>
+  </div>
+  <ul class="rules">
+    <li><span class="sign" lang="ml">ഡ്രൈവറോട് സംസാരിക്കരുത്</span>Do not talk to the driver. Roshan started on day one and has not stopped.</li>
+    <li><span class="sign" lang="ml">കൈയും തലയും പുറത്തിടരുത്</span>Keep hands and head inside. Roshan waves at every bus. Every single one.</li>
+    <li><span class="sign" lang="ml">സൈഡ് സീറ്റ് റിസർവ്ഡ്</span>Window seat reserved for Nila. Roshan stands, and holds her bag.</li>
+  </ul>
+</div></section>
+<div class="stripe"></div>
+
+<section class="route"><div class="wrap">
+  <h2>The bus leaves in</h2>
+  <div class="clock" data-to="2027-11-14T11:00+05:30"><div><b>--</b>days</div><div><b>--</b>hours</div><div><b>--</b>mins</div><div><b>--</b>secs</div></div>
+  <ol class="stops">
+    <li class="stop"><b>1</b><article class="board"><div><p class="ml" lang="ml">പാട്ടും അത്താഴവും</p><h3>Songs and dinner</h3></div><!--@eSing-->
+      <p class="info"><time datetime="2027-11-13T18:30+05:30">Saturday 13 November, 6:30 pm</time>Nila’s house, West Hill, Kozhikode</p>
+      <p class="joke">Roshan will sing one song. He has agreed to one.</p>
+      <p class="links"><a href="https://maps.google.com/?q=West+Hill+Kozhikode">Map</a><a data-start="2027-11-13T18:30+05:30" data-end="2027-11-13T22:00+05:30" data-title="Songs and dinner: Nila and Roshan" data-place="West Hill, Kozhikode">Calendar</a></p></article></li>
+    <li class="stop"><b>2</b><article class="board"><div><p class="ml" lang="ml">വിവാഹം</p><h3>The wedding</h3></div><!--@eRing-->
+      <p class="info"><time datetime="2027-11-14T11:00+05:30">Sunday 14 November, 11:00 am</time>Calicut Trade Centre, Kozhikode. Lunch from 12:30.</p>
+      <p class="joke">Single terminates here. Both of them have to get down.</p>
+      <p class="links"><a href="https://maps.google.com/?q=Calicut+Trade+Centre+Kozhikode">Map</a><a data-start="2027-11-14T11:00+05:30" data-end="2027-11-14T15:00+05:30" data-title="Wedding: Nila and Roshan" data-place="Calicut Trade Centre, Kozhikode">Calendar</a></p></article></li>
+    <li class="stop"><b>3</b><article class="board"><div><p class="ml" lang="ml">സ്വീകരണം</p><h3>Reception</h3></div><!--@eBeach-->
+      <p class="info"><time datetime="2027-11-20T18:30+05:30">Saturday 20 November, 6:30 pm</time>Camelot Convention Centre, Alappuzha</p>
+      <p class="joke">The driver and conductor will dance. They are practising.</p>
+      <p class="links"><a href="https://maps.google.com/?q=Camelot+Convention+Centre+Alappuzha">Map</a><a data-start="2027-11-20T18:30+05:30" data-end="2027-11-20T22:00+05:30" data-title="Reception: Nila and Roshan" data-place="Camelot Convention Centre, Alappuzha">Calendar</a></p></article></li>
+  </ol>
+</div></section>
+<div class="stripe"></div>
+
+<section class="reply" id="reply"><div class="wrap">
+  <div><h2><span lang="ml">ടിക്കറ്റ്, ടിക്കറ്റ്!</span></h2>
+    <p class="lead">Please reply by <time datetime="2027-10-24"><b>Sunday 24 October 2027</b></time>.</p>
+    <!--@kit--></div>
+  <form class="ticket" data-rsvp="Nila and Roshan, 14 November 2027" data-phone="">
+    <header><span class="sign"><span lang="ml">കല്യാണം</span> Fast Passenger</span>Single to Married. One way only.</header>
+    <label><span>Your name</span><input type="text" name="Name" autocomplete="name" required></label>
+    <fieldset><legend>Punch your stops</legend><div class="picks">
+      <label><input type="checkbox" name="Coming to" value="Songs and dinner, 13 November">Songs<small>Sat 13 Nov</small></label>
+      <label><input type="checkbox" name="Coming to" value="Wedding, 14 November">Wedding<small>Sun 14 Nov</small></label>
+      <label><input type="checkbox" name="Coming to" value="Reception, 20 November">Reception<small>Sat 20 Nov</small></label>
+    </div></fieldset>
+    <label><span>How many seats?</span><select name="Guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6 or more</option><option>Sorry, we cannot come</option></select></label>
+    <button>Reply on WhatsApp</button>
+    <p role="status"></p>
+    <p class="fine">This route has no return service. Roshan has read this and signed.</p>
+  </form>
+</div></section>
+</main>
+
+<footer><p class="sample">A sample invitation. The people, dates and hall bookings are invented. <a href="../">See all cards</a></p></footer>
+<script type="module" src="../card.js"></script>
+<script>
+// The whole scene rings the bell, so a tap on the bell or the bus works too.
+document.querySelector('.hero').onclick = () => document.documentElement.classList.add('open');
+document.querySelector('.ticket').addEventListener('submit', e => e.currentTarget.classList.add('punched'));
+
+const clock = document.querySelector('.clock'), cells = clock.querySelectorAll('b'), to = new Date(clock.dataset.to);
+const tick = () => {
+  const s = Math.floor((to - Date.now()) / 1000);
+  if (s < 0) { clock.hidden = true; clock.previousElementSibling.textContent = 'Three stops'; return; }
+  [s / 86400, s / 3600 % 24, s / 60 % 60, s % 60].forEach((n, i) => cells[i].textContent = String(Math.floor(n)).padStart(2, '0'));
+};
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

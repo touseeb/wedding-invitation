@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anna weds Jacob, 23 October 2027, Kumarakom</title>
+<meta name="description" content="Wedding invitation of Anna and Jacob. Saturday, 23 October 2027, 10:30 am, St Mary’s Church, Kumarakom.">
+<meta property="og:title" content="Anna and Jacob, 23 October 2027">
+<meta property="og:description" content="Please join us at St Mary’s Church, Kumarakom. Tap to let the light in.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ekalyanam.vercel.app/covers/church.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d9d2c4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M5 31V14Q5 5 16 1Q27 5 27 14V31Z' fill='%231f4fc0' stroke='%2316131b' stroke-width='2'/><path d='M5 20H27M16 1V31' stroke='%2316131b' stroke-width='2'/><circle cx='16' cy='20' r='5' fill='%23f0ad25' stroke='%2316131b' stroke-width='2'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Goudy+Bookletter+1911&family=Sorts+Mill+Goudy:ital@0;1&family=Gayathri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../card.css">
+<style>
+:root {
+  --lead: #16131b; --ink: #1c1a33; --soft: #4a4560; --ruby: #8d1230; --cobalt: #1a3f9e; --green: #0a5f45;
+  --lime: #e4ddcf; --lime-lit: #f4efe3; --night: #12152c; --focus: #1a3f9e;
+  --h: max(100svh, 600px);
+  /* width of the glass: the window with its names and sill is about 2.2 times as tall as it is wide */
+  --w: min(100vw - 68px, (var(--h) - 14px) / 2.2, 600px);
+  --u: calc(var(--w) / 720);
+  --frame: url("/*@frame*/"); --light: url(/*@soft*/);
+}
+body { background: var(--lime); color: var(--ink); font: 18px/1.5 'Sorts Mill Goudy', Georgia, serif; font-variant-numeric: lining-nums; }
+:lang(ml) { font-family: 'Gayathri', 'Noto Sans Malayalam', sans-serif; line-height: 1.6; }
+h1, h2, h3 { font-family: 'Goudy Bookletter 1911', 'Sorts Mill Goudy', Georgia, serif; font-weight: 400; line-height: 1.1; }
+.plaster { background: url(/*@plaster*/) 0 0/256px, var(--lime); }
+
+/* 1. the window */
+.gate { background: url("/*@bay*/") calc(50% + var(--u) * 235) 0/calc(var(--u) * 470) auto repeat-x, url(/*@plaster*/) 0 0/256px, var(--lime); position: relative; min-height: var(--h); display: grid; grid-template-rows: auto minmax(calc(var(--u) * 24), 1fr) auto; justify-items: center; overflow: clip; }
+.window { position: relative; display: grid; grid-template-columns: 100%; width: var(--w); padding-top: calc(var(--u) * 74 + 6px); }
+.arch { position: absolute; left: calc(var(--u) * -90); top: calc(var(--u) * -16 + 6px); width: calc(var(--u) * 900); max-width: none; }
+.glass { position: relative; aspect-ratio: 720 / 1000; }
+.glass > *, .dark > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dark path { fill: #0b1030; fill-opacity: calc(.8 + .012 * var(--i)); }
+.bloom { background: var(--light) 0 0/100% 100%; opacity: .2; }
+.panel { position: relative; display: grid; min-height: calc(var(--u) * 390); margin-top: -1px;
+  border: solid transparent; border-width: 0 calc(var(--u) * 55) calc(var(--u) * 55); border-image: var(--frame) 0 55 55 55 / 0 calc(var(--u) * 55) calc(var(--u) * 55) / 0 round;
+  background: url(/*@clear*/) 0 0/100% 100% padding-box; }
+/* the plaster frame goes on down beside the names */
+.jamb { box-shadow: 0 0 0 calc(var(--u) * 7) var(--lead), 0 0 0 calc(var(--u) * 30) #b3aa99, 0 0 0 calc(var(--u) * 34) #fbf7ec, 0 0 0 calc(var(--u) * 64) #ece5d6, 0 0 0 calc(var(--u) * 68) #c3b9a6; clip-path: inset(-2px calc(var(--u) * -70) 0); }
+.jamb, .panel { grid-area: 2 / 1; }
+.panel::before { content: ''; position: absolute; inset: -4px calc(var(--u) * -55) auto; height: 7px; background: linear-gradient(#0e0d13, #66637a 40%, #0e0d13 62%); }
+.glass, .panel { z-index: 1; }
+.words, .wait { grid-area: 1 / 1; align-self: center; text-align: center; padding: 14px 6px 8px; }
+h1 { font-size: clamp(34px, calc(var(--u) * 84), 62px); letter-spacing: -.005em; }
+h1 i { font: italic .56em 'Sorts Mill Goudy', serif; color: var(--ruby); padding: 0 .12em; }
+.words p { font-size: clamp(16px, calc(var(--u) * 37), 25px); line-height: 1.32; }
+.words p:lang(ml) { font-weight: 700; font-size: clamp(15px, calc(var(--u) * 33), 21px); color: var(--ruby); line-height: 1.5; }
+.words:focus { outline: none; }
+.rule { height: 3px; margin: 7px 8% 8px; background: var(--lead); border-radius: 2px; box-shadow: 0 1px 0 #fff8; position: relative; }
+.rule::before, .rule::after { content: ''; position: absolute; top: -2px; width: 7px; height: 7px; border-radius: 50%; background: #3a3644; }
+.rule::before { left: -3px; } .rule::after { right: -3px; }
+.wait { display: none; position: relative; z-index: 2; color: #dfe4fb; }
+.wait p { font: clamp(24px, calc(var(--u) * 60), 40px)/1.1 'Goudy Bookletter 1911', serif; margin-bottom: 12px; }
+.wait button { font: inherit; color: #2a1405; padding: 9px 20px 8px; border: 3px solid var(--lead); border-radius: 5px; cursor: pointer; min-height: 58px; line-height: 1.25;
+  background: radial-gradient(ellipse at 50% 35%, #ffeeb0, #f4bb3d 62%, #d38a16); box-shadow: 0 0 0 1px #6a6779, 0 0 34px 6px #f0ad2566; }
+.wait button span { display: block; } .wait button span:lang(ml) { font-weight: 700; font-size: 18px; }
+.night { position: absolute; pointer-events: none; }
+.panel .night { inset: 0 calc(var(--u) * -55) calc(var(--u) * -55); background: #0b1030; opacity: 0; }
+.gate > .night { inset: 0; background: linear-gradient(#141a38, #232a4c 60%, #171c3a); opacity: 0; }
+.sill { position: relative; width: calc(100% + var(--u) * 190); margin: 0 calc(var(--u) * -95); height: calc(var(--u) * 52 + 6px); background: linear-gradient(#fdfaf1 0 38%, #d9d0bf 42% 78%, #a99f8d); border-radius: 3px; box-shadow: 0 10px 18px -6px #5b513f80; }
+.js .dark svg { opacity: 1; will-change: opacity; }
+.dark svg { opacity: 0; }
+.js:not(.open) .night { opacity: .88; } .js:not(.open) .gate > .night { opacity: .8; }
+.js:not(.open) .wait { display: block; } .js:not(.open) .words { visibility: hidden; }
+.js:not(.open) .bloom { opacity: 0; }
+.open .dark svg { opacity: 0; transition: opacity .7s ease-out calc(var(--i) * .17s); }
+.open .night { opacity: 0; transition: opacity 1.6s ease-out 1.1s; }
+.open .panel .night { transition: opacity 1.1s ease-out 1.3s; }
+.open .words { animation: rise 1s ease-out 1.5s backwards; }
+.open .bloom { transition: opacity 1.4s .8s; }
+@keyframes rise { from { opacity: 0; } }
+
+/* floor and light */
+.floor { grid-row: 3; position: relative; width: 100%; height: 150px; overflow: clip; border-top: 12px solid #6d3a2c; }
+.floor svg { width: 100%; height: 138px; }
+.beam { background: var(--light) 0 0/100% 100%; mask-image: radial-gradient(closest-side, #000 45%, #0000); position: absolute; left: 50%; top: 0; width: calc(var(--w) * .8); height: 230px; margin-left: calc(var(--w) * -.4); max-width: none; opacity: .72; transform-origin: 50% 0; transform: perspective(300px) rotateX(48deg) skewX(-14deg) scaleY(-1) translateY(-100%); }
+.js:not(.open) .beam { opacity: 0; } .open .beam { transition: opacity 1.8s ease-out 1.6s; }
+
+/* 2. the invitation, on the aisle runner */
+.aisle { background: linear-gradient(90deg, #2a1410b0, #2a141040 22% 78%, #2a1410b0), repeating-conic-gradient(#87412f 0 25%, #cfb78c 0 50%) 50% 0/92px 92px; }
+.runner { max-width: 660px; margin: 0 auto; padding: 34px 26px 40px; background: #faf5e8; text-align: center; border: solid #b9892f; border-width: 0 3px; box-shadow: inset 7px 0 #faf5e8, inset -7px 0 #faf5e8, inset 9px 0 var(--ruby), inset -9px 0 var(--ruby), 0 0 24px #0006; }
+.runner h2:lang(ml) { font: 700 27px/1.4 'Gayathri', sans-serif; color: var(--ruby); }
+.verse { margin: 14px 0 22px; padding: 14px 4px; border: solid var(--lead); border-width: 2px 0; }
+.verse p { font-style: italic; font-size: 20px; } .verse p:lang(ml) { font: 700 17px/1.7 'Gayathri', sans-serif; } .verse small { display: block; font: 15px/1.5 'Sorts Mill Goudy', serif; font-variant-numeric: lining-nums; color: var(--soft); }
+.say { font-size: 19px; } .say:lang(ml) { font-size: 17px; margin-bottom: 14px; }
+.homes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+.seal { position: relative; width: 104px; aspect-ratio: 1; margin: 0 auto 8px; } .seal > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.homes h3 { font-size: 30px; } .homes p { line-height: 1.4; }
+.homes span:lang(ml) { color: var(--ruby); font-weight: 700; font-size: 15px; }
+
+/* 3. three windows */
+.days { background: radial-gradient(120% 60% at 50% 30%, #2b2f58, #161930 75%); color: #ece9f6; padding: 38px 20px 40px; overflow: clip; --focus: #ffdc74; }
+.in { max-width: 1040px; margin: 0 auto; }
+.days h2 { text-align: center; font-size: 34px; } .days h2 span:lang(ml) { display: block; font: 700 19px/1.6 'Gayathri', sans-serif; color: #ffdc74; }
+.left { text-align: center; margin-top: 8px; }
+.clock { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 340px; margin: 8px auto 26px; text-align: center; border: 4px solid var(--lead); background: var(--lead); gap: 4px; border-radius: 4px; box-shadow: 0 0 0 1px #6a6779; }
+.clock div { padding: 7px 2px 5px; font-size: 15px; line-height: 1.2; color: #fff; }
+.clock div:nth-child(1) { background: radial-gradient(#1f4fc0, #12307e); } .clock div:nth-child(2) { background: radial-gradient(#8a1a33, #64091e); } .clock div:nth-child(3) { background: radial-gradient(#0b6b4b, #04462f); } .clock div:nth-child(4) { background: radial-gradient(#603aa0, #3c226f); }
+.clock b { display: block; font-weight: 400; font-size: 28px; line-height: 1.1; }
+.event { display: grid; grid-template-columns: 122px 1fr; gap: 20px; align-items: center; margin-top: 26px; }
+.lancet { position: relative; aspect-ratio: 240 / 600; filter: none; }
+.lancet > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lancet::before { content: ''; position: absolute; inset: -18% -34%; background: radial-gradient(closest-side, var(--glow), transparent); opacity: .5; }
+.event .ml { font: 700 19px/1.5 'Gayathri', sans-serif; color: #ffdc74; } .event h3 { font-size: 28px; }
+.event time { display: block; margin: 5px 0 3px; color: #fff; } .event p { line-height: 1.38; }
+.links { display: flex; gap: 10px; margin-top: 10px; }
+.links a { flex: 0 1 auto; min-height: 44px; display: grid; place-items: center; padding: 4px 14px; color: #fff; text-decoration: none; border: 2px solid #8d8ab0; border-radius: 4px; background: #262a52; }
+
+/* 4. the reply */
+.reply { padding: 40px 16px 44px; }
+.reply form, .reply .in { max-width: 460px; }
+.reply h2 { text-align: center; font-size: 34px; } .reply h2 span:lang(ml) { display: block; font: 700 19px/1.6 'Gayathri', sans-serif; color: var(--ruby); }
+.reply .by { text-align: center; margin: 4px 0 18px; }
+form { position: relative; display: grid; gap: 16px; padding: 24px 12px 18px; --b: 22px; border: solid transparent; border-width: 0 var(--b) var(--b); border-image: var(--frame) 0 55 55 55 / 0 var(--b) var(--b) / 0 round; background: url(/*@clear*/) 0 0/100% 100% padding-box; box-shadow: 0 0 0 4px var(--lead), 0 10px 22px #4a402f66; }
+form::before { content: ''; position: absolute; inset: -2px calc(var(--b) * -1) auto; height: 5px; background: linear-gradient(#0e0d13, #66637a 40%, #0e0d13 62%); }
+form label > span, legend { display: block; margin-bottom: 5px; font-size: 18px; }
+input[type=text], select { width: 100%; min-height: 48px; padding: 8px 12px; font: 18px 'Sorts Mill Goudy', serif; color: var(--ink); font-variant-numeric: inherit; background: #fff; border: 2px solid var(--lead); border-radius: 3px; }
+fieldset { border: 0; min-width: 0; }
+.picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; background: var(--lead); padding: 5px; border-radius: 4px; }
+.picks label { position: relative; display: grid; place-content: center; text-align: center; min-height: 92px; padding: 8px 2px; line-height: 1.2; color: #e8eaf6; background: linear-gradient(115deg, #ffffff12, #0000 40% 60%, #ffffff0d), #343a56; cursor: pointer; }
+.picks small { font-size: 15px; display: block; margin-top: 3px; }
+.picks input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; }
+.picks label:has(:checked) { color: #fff; box-shadow: inset 0 0 16px var(--g); background: radial-gradient(ellipse at 50% 40%, var(--b), var(--c)); }
+.picks label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 5px; }
+form button { min-height: 54px; font: 21px 'Sorts Mill Goudy', serif; color: #fff; background: radial-gradient(ellipse at 50% 30%, #1f8a4e, #0a5f35); border: 3px solid var(--lead); border-radius: 4px; cursor: pointer; }
+[role=status]:empty { display: none; }
+
+html:not(.js) :is(.left, .clock, [data-start]) { display: none; }
+@media (max-width: 350px) { .event { grid-template-columns: 98px 1fr; gap: 14px; } .event h3 { font-size: 25px; } .links a { padding: 4px 9px; } .picks label { font-size: 15px; } .picks small { font-size: 13px; } }
+/* a phone on its side: glass on the left, names and button beside it */
+@media (max-height: 560px) and (min-width: 600px) {
+  :root { --h: max(100svh, 340px); --w: calc((var(--h) - 24px) / 1.57); }
+  .gate { background: url(/*@plaster*/) 0 0/256px, var(--lime); }
+  .window { width: auto; grid-template-columns: var(--w) min(380px, 100vw - var(--w) - 110px); column-gap: calc(var(--u) * 170); }
+  .jamb { display: none; }
+  .sill { grid-area: 2 / 1; }
+  h1 { font-size: clamp(34px, 5.4vw, 48px); } .words p:not(:lang(ml)) { font-size: clamp(16px, 2.3vw, 20px); }
+  .panel { grid-area: 1 / 2; align-self: center; min-height: 250px; box-shadow: 0 0 0 4px var(--lead), 0 10px 22px #4a402f66; }
+}
+@media (min-width: 760px) {
+  .runner { padding: 44px 60px 52px; } .seal { width: 132px; }
+  .events { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .event { grid-template-columns: 1fr; text-align: center; align-items: start; align-content: start; } .lancet { width: 190px; margin: 0 auto; } .links { justify-content: center; }
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js'); if (location.hash === '#open') document.documentElement.classList.add('open');</script>
+<main>
+<section class="gate">
+  <div class="window">
+    <svg class="arch" viewBox="-90 -90 900 1090" aria-hidden="true"><defs><path id="ar" d="/*@archD*/"/></defs><g fill="none" stroke-linejoin="round"><use href="#ar" stroke="#c3b9a6" stroke-width="136"/><use href="#ar" stroke="#ece5d6" stroke-width="128"/><use href="#ar" stroke="#fbf7ec" stroke-width="68"/><use href="#ar" stroke="#b3aa99" stroke-width="60"/><use href="#ar" stroke="#16131b" stroke-width="14"/></g><g fill="#f4eee1" stroke="#c3b9a6" stroke-width="3"><path d="M334 -86L340 -22Q360 -30 380 -22L386 -86Q360 -98 334 -86Z"/><path d="M-72 424H-26V452H-72ZM746 424H792V452H746Z"/></g></svg>
+    <div class="glass" aria-hidden="true">
+      <img src="/*@pic*/" alt=""><!--@ink-->
+      <div class="dark"><!--@dark--></div><!--@lead-->
+      <div class="bloom"></div>
+    </div>
+    <i class="jamb"></i>
+    <div class="panel">
+      <div class="words" tabindex="-1">
+        <p lang="ml">വിവാഹ ക്ഷണം</p>
+        <h1>Anna <i>and</i> Jacob</h1>
+        <div class="rule"></div>
+        <p>Saturday, 23 October 2027<br>10:30 in the morning</p>
+        <p>St Mary’s Church, Kumarakom</p>
+      </div>
+      <div class="night"></div>
+      <div class="wait"><p aria-hidden="true">Anna and Jacob</p><button type="button"><span lang="ml">വെളിച്ചം വരട്ടെ</span><span>Let the light in</span></button></div>
+    </div>
+    <div class="sill"></div>
+  </div>
+  <div class="floor" aria-hidden="true"><!--@floor--><div class="beam"></div></div>
+  <div class="night"></div>
+</section>
+
+<section class="aisle"><div class="runner">
+  <h2 lang="ml">സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു</h2>
+  <div class="verse">
+    <p lang="ml">ദൈവം യോജിപ്പിച്ചതിനെ മനുഷ്യൻ വേർപിരിക്കരുതു</p>
+    <p>What therefore God hath joined together, let not man put asunder.</p>
+    <small>Mark 10:9</small>
+  </div>
+  <p class="say" lang="ml">ദൈവകൃപയാൽ ഞങ്ങളുടെ മക്കൾ അന്നയും ജേക്കബും തമ്മിലുള്ള വിവാഹം 2027 ഒക്ടോബർ 23 ശനിയാഴ്ച രാവിലെ 10.30-ന് കുമരകം സെന്റ് മേരീസ് പള്ളിയിൽ വെച്ച് നടക്കുന്നു. ഈ സന്തോഷത്തിൽ പങ്കുചേരാൻ താങ്കളെയും കുടുംബത്തെയും ക്ഷണിക്കുന്നു.</p>
+  <p class="say">By God’s grace our children, Anna and Jacob, are getting married at St Mary’s Church, Kumarakom. Please come with your family, be with us in church, and stay for lunch.</p>
+  <div class="homes">
+    <div><!--@sealA--><span lang="ml">വധു</span><h3>Anna</h3><p>daughter of Susan and Kurian Thomas, Kumarakom</p></div>
+    <div><!--@sealJ--><span lang="ml">വരൻ</span><h3>Jacob</h3><p>son of Mary and George Mathew, Thiruvalla</p></div>
+  </div>
+</div></section>
+
+<section class="days"><div class="in">
+  <h2><span lang="ml">മൂന്നു ദിവസം</span>The three days</h2>
+  <p class="left">Time left until the wedding</p>
+  <div class="clock" data-to="2027-10-23T10:30:00+05:30"><div><b>--</b>days</div><div><b>--</b>hours</div><div><b>--</b>minutes</div><div><b>--</b>seconds</div></div>
+  <div class="events">
+    <article class="event" style="--glow:#3d5fd0"><!--@night--><div>
+      <p class="ml" lang="ml">മധുരം വെപ്പ്</p><h3>The night before</h3>
+      <time datetime="2027-10-22T18:30:00+05:30">Friday, 22 October<br>6:30 pm</time>
+      <p>Anna’s house, Kumarakom. The family gives Anna the sweet, then margamkali and dinner.</p>
+      <p class="links"><a href="https://maps.google.com/?q=Kumarakom" target="_blank" rel="noopener">Map</a><a data-start="2027-10-22T18:30:00+05:30" data-end="2027-10-22T22:00:00+05:30" data-title="Anna and Jacob: the night before" data-place="Anna’s house, Kumarakom">Calendar</a></p>
+    </div></article>
+    <article class="event" style="--glow:#b8324f"><!--@vow--><div>
+      <p class="ml" lang="ml">വിവാഹം</p><h3>The wedding</h3>
+      <time datetime="2027-10-23T10:30:00+05:30">Saturday, 23 October<br>10:30 am</time>
+      <p>St Mary’s Church, Kumarakom. Minnukettu and manthrakodi, then lunch from 12:30.</p>
+      <p class="links"><a href="https://maps.google.com/?q=Kumarakom" target="_blank" rel="noopener">Map</a><a data-start="2027-10-23T10:30:00+05:30" data-end="2027-10-23T14:30:00+05:30" data-title="Wedding of Anna and Jacob" data-place="St Mary’s Church, Kumarakom">Calendar</a></p>
+    </div></article>
+    <article class="event" style="--glow:#1d8f6b"><!--@feast--><div>
+      <p class="ml" lang="ml">സ്വീകരണം</p><h3>The reception</h3>
+      <time datetime="2027-10-24T18:30:00+05:30">Sunday, 24 October<br>6:30 pm</time>
+      <p>Thiruvalla. Cake, wine and dinner with Jacob’s family.</p>
+      <p class="links"><a href="https://maps.google.com/?q=Thiruvalla" target="_blank" rel="noopener">Map</a><a data-start="2027-10-24T18:30:00+05:30" data-end="2027-10-24T22:00:00+05:30" data-title="Reception of Anna and Jacob" data-place="Thiruvalla">Calendar</a></p>
+    </div></article>
+  </div>
+</div></section>
+
+<section class="reply plaster"><div class="in">
+  <h2><span lang="ml">മറുപടി</span>Will you come?</h2>
+  <p class="by">Please reply by Sunday, 26 September 2027.</p>
+  <form data-rsvp="Anna and Jacob, 23 October 2027" data-phone="">
+    <label><span>Your name</span><input type="text" name="Name" autocomplete="name" required></label>
+    <fieldset><legend>Coming on</legend><div class="picks">
+      <label style="--b:#2f62d8;--c:#12308c;--g:#4f86e6"><input type="checkbox" name="Coming on" value="Friday, the night before">Friday<small>Night before</small></label>
+      <label style="--b:#c4264a;--c:#7d0c26;--g:#e2506c"><input type="checkbox" name="Coming on" value="Saturday, wedding and lunch">Saturday<small>Wedding</small></label>
+      <label style="--b:#0f8259;--c:#04503a;--g:#2fb07a"><input type="checkbox" name="Coming on" value="Sunday, reception">Sunday<small>Reception</small></label>
+    </div></fieldset>
+    <label><span>How many of you?</span><select name="Guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6 or more</option><option>Sorry, we cannot come</option></select></label>
+    <button>Reply on WhatsApp</button>
+    <p role="status"></p>
+  </form>
+</div></section>
+</main>
+
+<footer><p class="sample">A sample invitation. The people, dates and bookings are invented. <a href="../">See all cards</a></p></footer>
+<script type="module" src="../card.js"></script>
+<script>
+const root = document.documentElement;
+document.querySelector('.wait button').onclick = () => {
+  root.classList.add('open');
+  document.querySelector('.words').focus({ preventScroll: true });
+};
+
+const clock = document.querySelector('.clock'), cells = clock.querySelectorAll('b'), to = new Date(clock.dataset.to);
+const tick = () => {
+  const s = Math.floor((to - Date.now()) / 1000);
+  if (s < 0) { clock.hidden = true; clock.previousElementSibling.textContent = 'Three days with us'; return; }
+  [s / 86400, s / 3600 % 24, s / 60 % 60, s % 60].forEach((n, i) => cells[i].textContent = String(Math.floor(n)).padStart(2, '0'));
+};
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

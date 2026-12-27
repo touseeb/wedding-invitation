@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hiba and Nihal, nikah on 10 October 2027, Kozhikode</title>
+<meta name="description" content="Tap to light the lantern. With their families, Hiba and Nihal invite you to their nikah in Kozhikode.">
+<meta property="og:title" content="Hiba and Nihal">
+<meta property="og:description" content="Nikah on 10 October 2027, Kozhikode. Tap to light the lantern.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ekalyanam.vercel.app/covers/nikah.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f6b72">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f6b72'/><path d='M7 28V15a9 9 0 0 1 18 0v13z' fill='%23ffc27a'/><path d='M7 28v-5h18v5z' fill='%234a1030'/><circle cx='18' cy='15' r='4' fill='%23fffaf0'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Aref+Ruqaa:wght@400;700&family=El+Messiri:wght@400..700&family=Gayathri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../card.css">
+<style>
+:root { --tq: #0f6b72; --cream: #fff4e0; --apricot: #ffc27a; --glow: #ffe0b3; --wine: #4a1030; --ruby: #a3243f; --focus: #ffc27a; --grain: url("/*@grain*/"); }
+body { background: var(--tq) var(--grain) 0 0/90px; color: var(--cream); font: 400 18px/1.55 "El Messiri", Gayathri, "Noto Sans Malayalam", system-ui, sans-serif; }
+h1, h2, h3 { font-family: "Aref Ruqaa", Georgia, serif; font-weight: 700; line-height: 1.1; margin-bottom: 7px; text-wrap: balance; }
+.ml { font-family: Gayathri, "Noto Sans Malayalam", sans-serif; font-weight: 700; line-height: 1.6; }
+
+/* The light box. Text, button and box are separate rows (columns on wide screens), so nothing can cover anything else. */
+.gate { position: relative; display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: max(100svh, 600px); overflow: hidden; text-align: center; }
+.names { position: relative; z-index: 3; padding: 14px 16px 8px; transition: transform 1.6s cubic-bezier(.3, .7, .2, 1) .3s; }
+.bis { font: 400 25px/1.9 Amiri, serif; color: var(--glow); }
+h1 { font-size: min(13.4vw, 62px); line-height: 1.15; }
+.names .ml { font-size: 17px; line-height: 1.5; color: var(--glow); }
+.when { margin-top: 6px; line-height: 1.35; }
+.when time { font-weight: 600; }
+.lamp { display: none; }
+.js .lamp { position: relative; z-index: 3; justify-self: center; display: grid; min-height: 54px; margin: 4px 0 10px; padding: 7px 26px 5px; border: 0; border-radius: 6px; background: var(--apricot); color: var(--wine); font-weight: 600; line-height: 1.3; box-shadow: 0 5px 12px #03262c99; transition: opacity .5s, visibility 0s .5s; }
+.lamp .ml { font-size: 17px; line-height: 1.4; }
+.lamp:hover { background: #ffd39c; }
+.js.open .lamp { opacity: 0; visibility: hidden; }
+.js.open .names { transform: translateY(32px); }
+.box { grid-row: 3; position: relative; min-height: 0; overflow: hidden; }
+.sheet, .fog { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sheet { overflow: hidden; will-change: transform; transform-origin: 60% 42%; transition: transform 2.8s cubic-bezier(.2, .7, .2, 1) .1s; }
+.fog { background: #1a5561; opacity: 0; transition: opacity 1.3s ease var(--d, 0s); }
+.js:not(.open) .fog { opacity: .27; }
+.dusk { position: absolute; z-index: 2; inset: 0; background: #04222c; opacity: 0; transition: opacity 1.5s ease .7s; pointer-events: none; }
+.js:not(.open) .dusk { opacity: .42; }
+.paper { position: absolute; inset: 0; background: var(--grain) 0 0/90px; pointer-events: none; }
+/* Before the light the sheets lie almost flat on each other; with it they move apart. */
+.js:not(.open) :is(.deep, .sky, .g0, .g1) { transform: scale(1.07); }
+.js:not(.open) .farsea { transform: scale(1.05) translateY(6px); }
+.js:not(.open) .nearsea { transform: scale(1.035) translateY(4px); }
+.js:not(.open) .mosque { transform: scale(1.02); }
+.js:not(.open) .palms { transform: scale(.985); }
+.js:not(.open) .uru { transform: translateX(38%); }
+.uru { transition: transform 5s cubic-bezier(.15, .6, .25, 1) .5s; }
+.glow { transition: opacity 1.4s ease 1.3s; }
+.g1 { transition-delay: 2s; }
+.js:not(.open) .glow { opacity: 0; }
+@media (min-width: 600px) {
+  .bis { font-size: 36px; } h1 { font-size: 88px; }
+  .names .ml, .when { font-size: 23px; }
+}
+@media (min-aspect-ratio: 1/1) {
+  .gate { height: max(100svh, 340px); grid-template: 1fr auto auto 1fr / 1fr 1.06fr; }
+  .names { grid-area: 2/1; } .lamp { grid-area: 3/1; }
+  .box { grid-area: 1/2/-1/2; border-left: 6px solid #1d8f93; box-shadow: -3px 0 8px #03262c99; }
+  .bis { font-size: clamp(22px, 2.9vw, 46px); }
+  h1 { font-size: clamp(38px, 6.7vw, 124px); }
+  .names .ml { font-size: clamp(16px, 1.9vw, 30px); }
+  .when { font-size: clamp(16px, 1.75vw, 28px); margin-top: min(.8em, 3vh); }
+  .js .lamp { font-size: clamp(17px, 1.5vw, 25px); } .lamp .ml { font-size: .95em; }
+}
+
+/* Families */
+.valance { position: relative; z-index: 1; height: 40px; margin-bottom: -40px; background: /*@valance*/ center top/52px 40px repeat-x; filter: drop-shadow(0 4px 4px #2a041866); }
+section { position: relative; padding-block: clamp(76px, 9vw, 110px) clamp(48px, 6vw, 84px); }
+.wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+.invite { padding-bottom: clamp(104px, 12vw, 150px); background: #fbe8cc var(--grain) 0 0/90px; color: var(--wine); text-align: center; }
+h2 { font-size: clamp(30px, 4.6vw, 48px); }
+h2 .ml { display: block; margin-bottom: 4px; font-size: .62em; }
+.invite h2 { color: #0c5c63; font-size: clamp(27px, 4.4vw, 44px); }
+.invite .ml { text-wrap: pretty; }
+.call { max-width: 40em; margin: 14px auto 0; font-weight: 400; font-size: clamp(17px, 1.7vw, 20px); line-height: 1.8; }
+.en { max-width: 36em; margin: 12px auto 0; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 300px)); justify-content: center; gap: 14px clamp(14px, 5vw, 60px); margin-top: 30px; line-height: 1.35; }
+.who { padding: 58px 16px 24px; border-radius: 150px 150px 0 0; background: #fff8ec; box-shadow: inset 0 0 0 7px #1f9094, inset 2px 13px 8px -2px #2a041866, inset 0 0 0 14px #ffc67f, inset 2px 21px 12px -2px #2a041840, 0 4px 8px #2a041833; }
+.who h3 { font-size: clamp(36px, 4.4vw, 50px); color: var(--ruby); }
+.who .ml { color: #0c5c63; line-height: 1.4; }
+.who span { display: block; margin-top: 8px; font-weight: 600; }
+
+/* Three days */
+.surf { position: absolute; z-index: 1; left: 0; bottom: calc(100% - 1px); width: 100%; height: 70px; max-width: none; }
+.days { padding-top: 30px; background: var(--tq) var(--grain) 0 0/90px; text-align: center; }
+.clock, html:not(.js) .days h2 { display: none; }
+.js .clock { display: flex; justify-content: center; gap: 10px; margin: 16px auto 34px; }
+.clock div { width: min(22%, 104px); padding: 11px 2px 5px; background: #ffd9a3; box-shadow: inset 0 0 0 4px #ffc27a, 0 5px 9px #03262c80; color: var(--wine); font-size: 16px; }
+.clock b { display: block; font: 700 clamp(27px, 4vw, 42px)/1.1 "Aref Ruqaa", serif; font-variant-numeric: tabular-nums; }
+.event { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 15px; align-items: center; text-align: left; line-height: 1.4; }
+.event + .event { margin-top: 26px; }
+.event h3 { font-size: 27px; }
+.event .ml { color: var(--glow); font-size: 18px; }
+.event time { display: block; margin-top: 4px; font-weight: 700; }
+.niche { width: 100%; }
+.links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; padding: 3px 15px 0; border: 1.5px solid var(--apricot); border-radius: 6px; color: var(--cream); font-weight: 600; text-decoration: none; }
+.links a:hover { background: var(--apricot); color: var(--wine); }
+@media (min-width: 740px) {
+  .events { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3.5vw, 40px); margin-top: 10px; }
+  .event { grid-template-columns: 1fr; grid-template-rows: auto 1fr; justify-items: center; align-items: start; text-align: center; }
+  .event + .event { margin-top: 0; }
+  .event > div { display: flex; flex-direction: column; height: 100%; }
+  .niche { width: min(100%, 250px); }
+  .links { justify-content: center; margin-top: auto; padding-top: 14px; }
+}
+
+/* The reply and the halwa counter */
+.reply { background: var(--wine) var(--grain) 0 0/90px; }
+.reply .top { text-align: center; }
+.reply .top p { margin-top: 8px; }
+form { display: grid; gap: 26px; margin-top: 26px; }
+legend, .fields label > span { display: block; padding: 0; margin-bottom: 8px; font-weight: 600; }
+.counter legend { width: 100%; text-align: center; }
+.counter legend .ml { display: block; color: var(--apricot); font-size: 20px; }
+.case { display: grid; grid-template-columns: repeat(3, 1fr); padding: 34px 7px 7px; background: /*@tile*/ center -5px/39px 39px repeat-x, #1f9094 linear-gradient(#ffc67f 0 0) center top/calc(100% - 14px) 29px no-repeat; box-shadow: 0 8px 16px #1b031299; }
+.hal { display: grid; grid-template-rows: 1fr auto; background: radial-gradient(#fff7e2, #ffdca6); box-shadow: inset 0 10px 9px -5px #2a041866; text-align: center; cursor: pointer; }
+.hal input { position: absolute; opacity: 0; pointer-events: none; }
+.hal svg { width: calc(100% - 12px); height: auto; margin: 16px auto 2px; transition: transform .4s cubic-bezier(.3, 1.7, .5, 1); }
+.hal > span { display: grid; align-content: center; min-height: 52px; padding: 5px 2px 3px; background: #0c5c63; color: var(--cream); font-size: 16px; line-height: 1.25; }
+.hal .ml { font-size: 15px; line-height: 1.4; color: var(--glow); }
+.hal input:checked ~ svg { transform: translateY(-7px) scale(1.06); }
+.hal input:checked ~ span { background: var(--apricot); color: var(--wine); }
+.hal input:checked ~ span .ml { color: var(--wine); }
+.hal input:focus-visible ~ span { outline: 3px solid #fff; outline-offset: -3px; }
+.hint { margin-top: 8px; text-align: center; font-size: 16px; }
+.fields { display: grid; gap: 18px; }
+input[type=text], select { width: 100%; min-height: 50px; padding: 10px 14px 7px; border: 0; border-radius: 6px; background: #fff4e0; color: var(--wine); }
+.picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.picks label { position: relative; display: grid; place-content: center; min-height: 62px; padding: 7px 3px 4px; border: 1.5px solid #d99a7a; border-radius: 6px; text-align: center; line-height: 1.25; cursor: pointer; }
+.picks small { font-size: 15px; }
+.picks input { position: absolute; opacity: 0; }
+.picks label:has(:checked) { background: var(--apricot); border-color: var(--apricot); color: var(--wine); }
+.picks label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
+form button { min-height: 56px; padding-top: 4px; border: 0; border-radius: 6px; background: var(--apricot); color: var(--wine); font-weight: 700; font-size: 20px; }
+form button:hover { background: #ffd39c; }
+@media (min-width: 900px) { form { grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: center; margin-top: 40px; } }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js'); if (location.hash === '#open') document.documentElement.classList.add('open');</script>
+<!--@defs-->
+<header class="gate">
+  <div class="names">
+    <p class="bis" lang="ar" dir="rtl">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+    <h1>Hiba &amp; Nihal</h1>
+    <p class="ml" lang="ml">ഹിബയും നിഹാലും</p>
+    <p class="when"><time datetime="2027-10-10T11:00+05:30">Sunday 10 October 2027, 11&nbsp;am</time><br>Kozhikode</p>
+  </div>
+  <button class="lamp" type="button"><span class="ml" lang="ml">വിളക്ക് തെളിക്കൂ</span>Light the lantern</button>
+  <div class="box">
+    <!--@back--><i class="fog" style="--d:0.00s"></i><!--@sky--><!--@glow0--><!--@glow1--><i class="fog" style="--d:0.16s"></i><!--@farsea--><!--@uru--><!--@nearsea--><i class="fog" style="--d:0.32s"></i><!--@mosque--><i class="fog" style="--d:0.48s"></i><!--@palms--><i class="fog" style="--d:0.64s"></i><!--@vellum--><i class="fog" style="--d:0.80s"></i><!--@front-->
+    <i class="paper"></i>
+  </div>
+  <i class="dusk"></i>
+</header>
+<div class="valance"></div>
+
+<main>
+<section class="invite"><div class="wrap">
+  <h2 class="ml" lang="ml">അസ്സലാമു അലൈക്കും</h2>
+  <p class="call ml" lang="ml">അല്ലാഹുവിന്റെ അനുഗ്രഹത്താൽ ഞങ്ങളുടെ മക്കളായ ഹിബയുടെയും നിഹാലിന്റെയും നിക്കാഹ് 2027 ഒക്ടോബർ 10 ഞായറാഴ്ച രാവിലെ 11 മണിക്ക് കോഴിക്കോട് വെച്ച് നടക്കുന്നു. താങ്കളെയും കുടുംബത്തെയും സ്നേഹത്തോടെ ക്ഷണിക്കുന്നു. വന്ന് അവർക്കായി ദുആ ചെയ്യുമല്ലോ.</p>
+  <p class="en">By the grace of Allah, our children Hiba and Nihal are getting married. Please come with your family for the nikah, stay for lunch, and keep them in your duas.</p>
+  <div class="pair">
+    <div class="who"><p class="ml" lang="ml">ഹിബ</p><h3>Hiba</h3><p>daughter of Jameela and Abdul Rasheed <span>Kuttichira, Kozhikode</span></p></div>
+    <div class="who"><p class="ml" lang="ml">നിഹാൽ</p><h3>Nihal</h3><p>son of Ramla and Moideen Koya <span>Thalassery</span></p></div>
+  </div>
+</div></section>
+
+<section class="days"><!--@surf--><div class="wrap">
+  <h2><span class="ml" lang="ml">നിക്കാഹിന് ഇനി</span>Until the nikah</h2>
+  <div class="clock" data-to="2027-10-10T11:00+05:30"><div><b>--</b>days</div><div><b>--</b>hours</div><div><b>--</b>mins</div><div><b>--</b>secs</div></div>
+  <div class="events">
+    <article class="event"><!--@mylanchi--><div><p class="ml" lang="ml">മൈലാഞ്ചി രാവ്</p><h3>Mylanchi night</h3>
+      <time datetime="2027-10-09T18:30+05:30">Saturday 9 October, 6:30&nbsp;pm</time><p>Hiba’s house, Kuttichira, Kozhikode. Oppana, songs and mylanchi.</p>
+      <p class="links"><a href="https://maps.google.com/?q=Kozhikode,+Kerala">Map</a><a data-start="2027-10-09T18:30+05:30" data-end="2027-10-09T22:30+05:30" data-title="Mylanchi night: Hiba and Nihal" data-place="Kuttichira, Kozhikode">Calendar</a></p></div></article>
+    <article class="event"><!--@biriyani--><div><p class="ml" lang="ml">നിക്കാഹ്</p><h3>Nikah</h3>
+      <time datetime="2027-10-10T11:00+05:30">Sunday 10 October, 11&nbsp;am</time><p>Kozhikode. Malabar biriyani lunch from 12:30&nbsp;pm.</p>
+      <p class="links"><a href="https://maps.google.com/?q=Kozhikode,+Kerala">Map</a><a data-start="2027-10-10T11:00+05:30" data-end="2027-10-10T14:30+05:30" data-title="Nikah: Hiba and Nihal" data-place="Kozhikode">Calendar</a></p></div></article>
+    <article class="event"><!--@tea--><div><p class="ml" lang="ml">സ്വീകരണം, വലീമ</p><h3>Reception</h3>
+      <time datetime="2027-10-17T18:30+05:30">Sunday 17 October, 6:30&nbsp;pm</time><p>Thalassery. Dinner, then sulaimani.</p>
+      <p class="links"><a href="https://maps.google.com/?q=Thalassery,+Kerala">Map</a><a data-start="2027-10-17T18:30+05:30" data-end="2027-10-17T22:00+05:30" data-title="Reception: Hiba and Nihal" data-place="Thalassery">Calendar</a></p></div></article>
+  </div>
+</div></section>
+<div class="valance"></div>
+
+<section class="reply" id="reply"><!--@slab--><div class="wrap">
+  <div class="top"><h2><span class="ml" lang="ml">വരുമല്ലോ?</span>Will you come?</h2><p>Please reply by Sunday 12 September 2027.</p></div>
+  <form data-rsvp="Hiba and Nihal, nikah on 10 October 2027" data-phone="">
+    <fieldset class="counter"><legend><span class="ml" lang="ml">കോഴിക്കോടൻ ഹൽവ</span>Which halwa shall we keep for you?</legend>
+      <div class="case">
+        <label class="hal" style="--a:#2b0d14;--b:#4d1a1c;--c:#6b2f26;--d:#120408"><input type="checkbox" name="Halwa" value="Black"><svg viewBox="0 0 124 88" aria-hidden="true"><use href="#slab"/></svg><span><span class="ml" lang="ml">കറുത്ത ഹൽവ</span>Black</span></label>
+        <label class="hal" style="--a:#a80f2c;--b:#d42a3e;--c:#f0626a;--d:#6d0a22"><input type="checkbox" name="Halwa" value="Red"><svg viewBox="0 0 124 88" aria-hidden="true"><use href="#slab"/></svg><span><span class="ml" lang="ml">ചുവന്ന ഹൽവ</span>Red</span></label>
+        <label class="hal" style="--a:#177a45;--b:#35a05c;--c:#7fce86;--d:#0c4f30"><input type="checkbox" name="Halwa" value="Green chilli"><svg viewBox="0 0 124 88" aria-hidden="true"><use href="#slab"/></svg><span><span class="ml" lang="ml">പച്ചമുളക്</span>Green chilli</span></label>
+        <label class="hal" style="--a:#cf6a12;--b:#ec9126;--c:#ffc062;--d:#8f420c"><input type="checkbox" name="Halwa" value="Banana"><svg viewBox="0 0 124 88" aria-hidden="true"><use href="#slab"/></svg><span><span class="ml" lang="ml">നേന്ത്രപ്പഴം</span>Banana</span></label>
+        <label class="hal" style="--a:#d9c9a4;--b:#efe4c6;--c:#fffdf2;--d:#a8966c"><input type="checkbox" name="Halwa" value="Tender coconut"><svg viewBox="0 0 124 88" aria-hidden="true"><use href="#slab"/></svg><span><span class="ml" lang="ml">ഇളനീർ</span>Coconut</span></label>
+        <label class="hal" style="--a:#dba400;--b:#f5c71e;--c:#ffe984;--d:#a27200"><input type="checkbox" name="Halwa" value="Pineapple"><svg viewBox="0 0 124 88" aria-hidden="true"><use href="#slab"/></svg><span><span class="ml" lang="ml">പൈനാപ്പിൾ</span>Pineapple</span></label>
+      </div>
+      <p class="hint">Tap one or more, or skip this.</p></fieldset>
+    <div class="fields">
+      <label><span>Your name</span><input type="text" name="Name" autocomplete="name" required></label>
+      <fieldset><legend>Coming on</legend><div class="picks">
+        <label><input type="checkbox" name="Coming on" value="Mylanchi night (9 October)">9 October<small>Mylanchi</small></label>
+        <label><input type="checkbox" name="Coming on" value="Nikah (10 October)">10 October<small>Nikah</small></label>
+        <label><input type="checkbox" name="Coming on" value="Reception (17 October)">17 October<small>Reception</small></label>
+      </div></fieldset>
+      <label><span>How many of you?</span><select name="Guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6 or more</option><option>Sorry, we cannot come</option></select></label>
+      <button>Reply on WhatsApp</button>
+      <p role="status"></p>
+    </div>
+  </form>
+</div></section>
+</main>
+
+<footer>
+  <p class="sample">A sample invitation. The people, dates and bookings are invented. <a href="../">See all cards</a></p>
+</footer>
+<script type="module" src="../card.js"></script>
+<script>
+const root = document.documentElement, gate = document.querySelector('.gate');
+document.querySelector('.lamp').onclick = () => root.classList.add('open');
+
+// The deeper a sheet, the more it moves behind the frame.
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const sheets = Object.entries({ deep: 14, sky: 12, glow: 12, farsea: 9, uru: 7, nearsea: 6, mosque: 4, palms: 2 })
+    .flatMap(([name, d]) => [...gate.querySelectorAll('.' + name)].map(el => [el, d]));
+  let x = 0, y = 0, toX = 0, toY = 0, frame = 0;
+  const step = () => {
+    x += (toX - x) * .14; y += (toY - y) * .14;
+    const k = innerWidth < 700 ? .6 : 1;
+    for (const [el, d] of sheets) el.style.translate = `${(x * d * k).toFixed(2)}px ${(y * d * k).toFixed(2)}px`;
+    frame = Math.abs(toX - x) + Math.abs(toY - y) > .01 ? requestAnimationFrame(step) : 0;
+  };
+  const go = () => frame ||= requestAnimationFrame(step);
+  addEventListener('scroll', () => { const t = Math.min(1, scrollY / gate.offsetHeight); if (t !== toY) { toY = t; go(); } }, { passive: true });
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) gate.addEventListener('pointermove', e => { toX = 1 - 2 * e.clientX / innerWidth; go(); });
+}
+
+const clock = document.querySelector('.clock'), cells = clock.querySelectorAll('b'), to = new Date(clock.dataset.to);
+const tick = () => {
+  const s = Math.floor((to - Date.now()) / 1000);
+  if (s < 0) { clock.hidden = true; clock.previousElementSibling.textContent = 'Three days with us'; return; }
+  [s / 86400, s / 3600 % 24, s / 60 % 60, s % 60].forEach((n, i) => cells[i].textContent = String(Math.floor(n)).padStart(2, '0'));
+};
+tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meera and Arjun, 22 August 2027, Alappuzha</title>
+<meta name="description" content="Arjun is late for his own wedding. Row him there in a snake boat, pick up the family, and open the invitation.">
+<meta property="og:title" content="Arjun is late for his own wedding">
+<meta property="og:description" content="Row him to Meera by 22 August 2027. Tap to play, then open the invitation.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ekalyanam.vercel.app/covers/boat.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2fb0dc">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%232fb0dc'/><path d='M16 2C24 12 22 24 17 30H15C10 24 8 12 16 2Z' fill='%2324130d'/><circle cx='16' cy='12' r='3.500' fill='%23ffc53d'/><circle cx='16' cy='20' r='3.500' fill='%23ff6b2c'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../card.css">
+<style>
+:root { --ink: #12303f; --or: #cf4307; --cream: #fffaf0; --focus: #12303f; }
+body { background: #dff3fa; color: var(--ink); font: 450 17px/1.4 "Anek Malayalam", system-ui, sans-serif; }
+h1, h2, h3, b, .who { font-weight: 800; line-height: 1.1; }
+.ml { color: var(--or); font-weight: 700; }
+.btn { display: grid; place-content: center; width: 100%; min-height: 58px; padding: 8px 20px; border: 0; border-radius: 34px; background: var(--or); color: #fff; font-size: 20px; font-weight: 750; line-height: 1.15; text-align: center; box-shadow: 0 5px 0 #8a2a00; }
+.btn:hover { background: #b53a05; } .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #8a2a00; }
+.btn span { display: block; font-size: 23px; }
+.plainbtn { min-height: 46px; padding: 6px 22px; border: 0; border-radius: 24px; background: #fff; font-weight: 700; }
+.plainbtn:hover { background: #ffe9c9; }
+
+/* ---- the game: one full screen ---- */
+.game { display: none; }
+.js .game { display: block; position: fixed; inset: 0; overflow: hidden; background: #55c9ea; user-select: none; -webkit-user-select: none; }
+.js[data-view=invite] .game { display: none; }
+.js:not([data-view=invite]) main, .js:not([data-view=invite]) footer { display: none; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; opacity: 0; transition: opacity .3s; outline-offset: -4px; }
+.ready canvas { opacity: 1; }
+.top { position: absolute; z-index: 2; top: max(12px, env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; justify-content: flex-end; gap: 8px; pointer-events: none; }
+.sound { flex: none; display: grid; place-content: center; width: 54px; height: 54px; border: 0; border-radius: 50%; background: #fff; pointer-events: auto; }
+.sound svg { width: 26px; } .sound .off, .sound[aria-pressed=false] .on { display: none; } .sound[aria-pressed=false] .off { display: block; }
+.hud { flex: 1; max-width: 440px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; align-items: center; height: 54px; padding: 4px 18px 0 20px; border-radius: 27px; background: #fff; }
+.js:not([data-view=play]) .hud { display: none; }
+.dist { font-weight: 700; font-size: 15px; line-height: 1.2; }
+.bar { height: 8px; margin: 4px 0 8px; border-radius: 4px; background: #d5e7ee; overflow: hidden; } .bar i { display: block; height: 100%; background: #ff6b2c; transform: scaleX(0); transform-origin: 0; }
+.aboard { margin-left: 14px; padding-left: 14px; border-left: 2px solid #d5e7ee; text-align: center; font-size: 12px; font-weight: 600; line-height: 1.1; } .aboard b { display: block; font-size: 21px; line-height: 1; }
+.intro { position: absolute; top: max(76px, calc(env(safe-area-inset-top) + 76px)); left: 50%; width: min(342px, calc(100% - 32px)); transform: translateX(-50%); padding: 18px 20px 14px; border-radius: 26px; background: var(--cream); text-align: center; font-size: 18px; }
+.intro .ml { font-size: clamp(26px, 8vw, 31px); font-weight: 800; line-height: 1.25; white-space: nowrap; } .intro h2 { font-size: 23px; margin-bottom: 6px; }
+.choose { position: absolute; bottom: max(22px, env(safe-area-inset-bottom)); left: 50%; width: min(290px, calc(100% - 48px)); transform: translateX(-50%); display: grid; justify-items: center; gap: 16px; }
+.js:not([data-view=start]) :is(.intro, .choose), .js:not([data-view=end]) .arrive { visibility: hidden; }
+.steer { position: absolute; bottom: 9%; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; padding: 8px 18px; border-radius: 26px; background: #fff; font-weight: 750; font-size: 18px; white-space: nowrap; pointer-events: none; }
+.steer svg { width: 26px; } .js:not([data-view=play]) .steer { display: none; }
+@keyframes nudge { 50% { translate: 14px 0; } 0%, 100% { translate: -14px 0; } } .steer { animation: nudge 1.4s ease-in-out infinite; }
+.say { --tip: 50px; position: absolute; z-index: 1; top: 0; left: 0; max-width: min(250px, calc(100% - 20px)); padding: 9px 16px 7px; border-radius: 16px; background: #fff; box-shadow: 0 4px 0 #0a334640; text-align: center; line-height: 1.25; pointer-events: none; } .say b { display: block; font-weight: 750; line-height: 1.25; }
+.say::after { content: ""; position: absolute; top: calc(100% - 1px); left: var(--tip); margin-left: -8px; border: 8px solid transparent; border-top: 13px solid #fff; border-bottom: 0; } .say.plain::after { display: none; }
+.js:not([data-view=play], [data-view=end]) .say { display: none; }
+.arrive { position: absolute; bottom: 0; left: 50%; width: min(480px, 100%); padding: 18px 24px max(14px, env(safe-area-inset-bottom)); border-radius: 28px 28px 0 0; background: var(--cream); text-align: center; transform: translate(-50%, 0); }
+[data-view=end] .arrive { animation: up .6s .5s cubic-bezier(.2, .8, .3, 1) backwards; } @keyframes up { from { transform: translate(-50%, 105%); } }
+.arrive .plainbtn { background: #ffe6c2; } .score { color: var(--or); font-weight: 700; } .who { font-size: clamp(38px, 12.6vw, 52px); margin-top: 6px; outline: 0; } .arrive .names { font-weight: 650; font-size: 21px; } .arrive time { display: block; margin-top: 8px; font-weight: 750; font-size: 20px; } .arrive .btn { max-width: 290px; margin: 14px auto 14px; }
+@media (max-height: 700px) { .intro { top: 74px; width: min(310px, calc(100% - 32px)); padding: 12px 14px 8px; font-size: 16px; } .intro .ml { font-size: 23px; } .intro h2 { font-size: 20px; } .arrive { padding-top: 12px; } .who { font-size: 38px; margin-top: 2px; } .arrive time { margin-top: 4px; } .arrive .btn { margin: 8px auto; } .choose { gap: 12px; } }
+@media (max-height: 560px) and (orientation: landscape) { .intro { top: 14px; left: 14px; transform: none; width: 300px; } .choose { left: 24px; width: 280px; transform: none; bottom: 12px; } .arrive { left: 0; top: 0; bottom: 0; width: 330px; border-radius: 0 28px 28px 0; transform: none; display: grid; align-content: center; justify-items: center; } @keyframes up { from { transform: translateX(-105%); } } }
+
+/* ---- the invitation ---- */
+.hero { padding: 26px 20px 22px; background: #0d6a96; color: #fff; text-align: center; } .hero h1 { font-size: clamp(40px, 12vw, 60px); outline: 0; } .hero .names { font-weight: 650; font-size: 21px; } .hero .day { margin-top: 10px; font-weight: 750; font-size: 20px; } .hero .kin { margin-top: 10px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; } .ask { margin: 8px 8px 0; text-align: center; font-size: 19px; } .ask .ml { font-size: 21px; line-height: 1.4; }
+.events { display: grid; gap: 12px; } .event { display: grid; grid-template-columns: 64px 1fr; gap: 0 16px; padding: 16px; border-radius: 20px; background: #fff; } .event > i { align-self: center; } .event h2 { font-size: 23px; } .event time { display: block; margin-top: 3px; font-weight: 700; }
+.links { display: flex; gap: 8px; margin-top: 10px; } .links a { flex: 1; display: grid; place-content: center; min-height: 44px; border-radius: 22px; background: #dff3fa; color: var(--ink); font-weight: 700; text-decoration: none; } .links a:hover { background: #bfe5f3; }
+form { padding: 20px; border-radius: 24px; background: var(--ink); color: #fff; display: grid; gap: 12px; --focus: #ffc53d; } form h2 { font-size: 26px; text-align: center; } form > p { text-align: center; } label > span, legend { font-weight: 600; font-size: 16px; }
+form input[type=text], form select { width: 100%; min-height: 50px; padding: 8px 14px; border: 0; border-radius: 14px; background: #fff; color: var(--ink); }
+.picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; } .picks label { position: relative; display: grid; place-content: center; min-height: 48px; border: 2px solid #7f9ba7; border-radius: 14px; font-weight: 700; cursor: pointer; } .picks input { position: absolute; opacity: 0; } .picks label:has(:checked) { background: var(--or); border-color: var(--or); } .picks label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+form .btn { box-shadow: none; } form [role=status]:empty { display: none; } .replay { justify-self: center; } html:not(.js) .replay { display: none; }
+@media (min-width: 820px) { .wrap { grid-template-columns: 1fr 1fr; align-items: start; padding: 24px; gap: 24px; } .ask, .replay { grid-column: 1/-1; } }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js'); document.documentElement.dataset.view = location.hash === '#open' ? 'invite' : 'start';</script>
+<section class="game" aria-label="Snake boat game">
+  <canvas tabindex="-1" role="img" aria-label="A snake boat on a backwater. Slide a finger, or use the left and right arrow keys, to steer."></canvas>
+  <div class="say" aria-hidden="true" hidden><b></b><span></span></div>
+  <div class="top">
+    <div class="hud"><div><p class="dist">300 m to the wedding</p><div class="bar"><i></i></div></div><p class="aboard"><b>0/8</b>on board</p></div>
+    <button class="sound" type="button" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 26 26" fill="none" stroke="#12303f" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v6h4l6 5V5L7 10Z" fill="#12303f"/><g class="on"><path d="M17 9.500q3 3.500 0 7M20.500 6q6 7 0 14"/></g><path class="off" d="M17.500 10l6 6m0-6l-6 6"/></svg></button>
+  </div>
+  <div class="intro"><p class="ml" lang="ml">അർജുൻ ലേറ്റായി!</p><h2>Arjun is late</h2><p>for his own wedding. Row him there, and pick up the family on the way.</p></div>
+  <div class="choose"><button class="btn go" type="button"><span lang="ml">തുഴയാം</span>Start rowing</button><button class="plainbtn read" type="button">Skip, open the invitation</button></div>
+  <p class="steer" hidden><svg viewBox="0 0 26 20" fill="none" stroke="#cf4307" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 10H3M10 3L3 10l7 7"/></svg>Slide to steer<svg viewBox="0 0 26 20" fill="none" stroke="#cf4307" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h20M16 3l7 7-7 7"/></svg></p>
+  <div class="arrive"><p class="score"></p><p class="who" tabindex="-1">Meera &amp; Arjun</p><p class="names" lang="ml">മീരയും അർജുനും</p><time datetime="2027-08-22T11:00+05:30">Sunday 22 August 2027, 11 am</time><p>Punnamada, Alappuzha</p>
+    <button class="btn read" type="button"><span lang="ml">ക്ഷണക്കത്ത്</span>Open the invitation</button><button class="plainbtn again" type="button">Play again</button></div>
+</section>
+
+<main>
+  <header class="hero"><h1 tabindex="-1">Meera &amp; Arjun</h1><p class="names" lang="ml">മീരയും അർജുനും</p>
+    <p class="day"><time datetime="2027-08-22">Sunday 22 August 2027</time>, Alappuzha</p>
+    <p class="kin">Meera, daughter of Latha and Biju, Punnamada<br>Arjun, son of Geetha and Rajan, Kottayam</p></header>
+  <div class="wrap">
+    <div class="ask"><p class="ml" lang="ml">ഞങ്ങളുടെ വിവാഹത്തിന് നിങ്ങളെ കുടുംബസമേതം ക്ഷണിക്കുന്നു</p><p>Please come with your family.<span data-countdown-box> The wedding is in <b><span data-countdown="2027-08-22T11:00+05:30"></span> days</b>.</span></p></div>
+    <div class="events">
+      <article class="event"><i data-face="uncle"></i><div><p class="ml" lang="ml">കല്യാണത്തലേന്ന്</p><h2>The night before</h2><time datetime="2027-08-21T18:30+05:30">Saturday 21 August, 6:30 pm</time><p>Songs and dinner at Meera’s house, Punnamada</p>
+        <p class="links"><a href="https://maps.google.com/?q=Punnamada+Alappuzha">Map</a><a data-start="2027-08-21T18:30+05:30" data-end="2027-08-21T22:00+05:30" data-title="The night before: Meera and Arjun" data-place="Punnamada, Alappuzha">Calendar</a></p></div></article>
+      <article class="event"><i data-face="bride"></i><div><p class="ml" lang="ml">വിവാഹം</p><h2>Wedding and lunch</h2><time datetime="2027-08-22T11:00+05:30">Sunday 22 August, 11 am</time><p>Lakeside lawn, Punnamada. Lunch from 12:30.</p>
+        <p class="links"><a href="https://maps.google.com/?q=Punnamada+Alappuzha">Map</a><a data-start="2027-08-22T11:00+05:30" data-end="2027-08-22T15:00+05:30" data-title="Wedding: Meera and Arjun" data-place="Punnamada, Alappuzha">Calendar</a></p></div></article>
+      <article class="event"><i data-face="cook"></i><div><p class="ml" lang="ml">സ്വീകരണം</p><h2>Reception</h2><time datetime="2027-08-28T18:30+05:30">Saturday 28 August, 6:30 pm</time><p>Dinner with Arjun’s family, Kottayam</p>
+        <p class="links"><a href="https://maps.google.com/?q=Kottayam">Map</a><a data-start="2027-08-28T18:30+05:30" data-end="2027-08-28T22:00+05:30" data-title="Reception: Meera and Arjun" data-place="Kottayam">Calendar</a></p></div></article>
+    </div>
+    <form data-rsvp="Meera and Arjun, 22 August 2027" data-phone="">
+      <h2>Will you come?</h2><p>Please reply by <time datetime="2027-08-01">Sunday 1 August</time>.</p>
+      <label><span>Your name</span><input type="text" name="Name" autocomplete="name" required></label>
+      <fieldset><legend>Coming on</legend><div class="picks"><label><input type="checkbox" name="Coming on" value="Saturday 21 August">Sat 21</label><label><input type="checkbox" name="Coming on" value="Sunday 22 August, wedding">Sun 22</label><label><input type="checkbox" name="Coming on" value="Saturday 28 August, reception">Sat 28</label></div></fieldset>
+      <label><span>How many of you?</span><select name="Guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6 or more</option><option>Sorry, we cannot come</option></select></label>
+      <input type="hidden" name="Boat race"><p class="brag" hidden>You rowed <b></b> to the wedding. Your score goes with the reply.</p>
+      <button class="btn">Reply on WhatsApp</button><p role="status"></p>
+    </form>
+    <button class="plainbtn replay" type="button">Play the boat game</button>
+  </div>
+</main>
+<footer><p class="sample">A sample invitation. The people and dates are invented. <a href="../">See all cards</a></p></footer>
+<script type="module" src="../card.js"></script>
+<script type="module">
+// If the game cannot run on this phone, the invitation still opens.
+import('../cards/boat.js').catch(e => { console.warn('Game unavailable', e); document.documentElement.classList.remove('js'); });
+</script>
+</body>
+</html>

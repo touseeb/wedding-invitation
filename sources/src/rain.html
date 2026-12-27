@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meenakshi weds Kiran, 20 June 2027, Ottapalam</title>
+<meta name="description" content="Wipe the glass to see who is walking home. With their families, Meenakshi and Kiran invite you to their monsoon wedding in Ottapalam.">
+<meta property="og:title" content="Meenakshi weds Kiran">
+<meta property="og:description" content="20 June 2027, Ottapalam. Wipe the glass to open your invitation.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ekalyanam.vercel.app/covers/rain.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#a9bbb9">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23173a42'/><path d='M16 5c-5 7-8 10-8 14a8 8 0 0016 0c0-4-3-7-8-14z' fill='%23a9c4c4'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:wght@400;700&family=Chilanka&family=Sacramento&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../card.css">
+<style>
+:root { --mist: #dfe8e6; --ink: #0d2830; --soft: #40595d; --sari: #9c1532; --amber: #e2912f; --night: #10292f; --focus: #9c1532; }
+body { background: var(--mist); color: var(--ink); font: 400 18px/1.55 "Averia Serif Libre", Georgia, serif; }
+h1, h2, h3 { font-weight: 700; line-height: 1.12; text-wrap: balance; }
+.ml { font-family: Chilanka, "Noto Sans Malayalam", sans-serif; line-height: 1.5; }
+.wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+
+/* The window. Names and couple have their own rows (or columns); rain.js fits the painting to the couple's box. */
+.hero { --tall: 1; position: relative; height: calc(max(100svh, 560px) - 26px); overflow: hidden; background: #17343b url(../cards/rain-tall.jpg) 50% 100%/auto 124%; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+#glass { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.glass #glass { opacity: 1; }
+.gate { position: relative; isolation: isolate; display: grid; grid-template-rows: minmax(0, 1fr) 54%; width: 100%; height: 100%; }
+.names { align-self: center; justify-self: center; width: min(100%, 560px); padding: 46px 20px 8px; text-align: center; }
+.names .ml { font-size: clamp(16px, 2.3svh, 20px); }
+#couple { align-self: end; height: 86%; }
+h1 { margin-top: .14em; font: 400 clamp(50px, min(22.5vw, 10.5svh), 132px)/.92 Sacramento, cursive; }
+h1 span { display: block; }
+h1 .and { font-size: .56em; line-height: 1.12; }
+.names .when { margin-top: 1.6svh; font-weight: 700; font-size: clamp(17px, 2.4svh, 21px); line-height: 1.35; }
+.names::before { content: ""; position: absolute; z-index: -1; inset: 0 0 52%; background: linear-gradient(#b9c8c6 88%, #b9c8c600); }
+.glass .names::before { display: none; }
+.glass h1 { color: transparent; }
+.lock { display: none; }
+.js .lock { position: absolute; left: 50%; bottom: 9%; translate: -50%; display: block; padding: 12px 30px 10px; border: 0; border-radius: 34px; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.3; white-space: nowrap; box-shadow: 0 8px 26px #0d283055; transition: opacity .4s, visibility 0s .4s; }
+.lock .ml { display: block; font-weight: 400; font-size: 17px; }
+.open .lock { opacity: 0; visibility: hidden; }
+@media (min-aspect-ratio: 1/1) {
+  .hero { --tall: 0; height: calc(max(100svh, 360px) - 26px); background-image: url(../cards/rain-wide.jpg); background-size: cover; background-position: 50% 78%; }
+  .gate { grid-template-rows: none; grid-template-columns: 47% 1fr; }
+  .names { width: 100%; padding: 20px 10px 20px max(24px, 4vw); }
+  h1 { font-size: clamp(54px, min(9.4vw, 20svh), 190px); }
+  #couple { height: 68%; }
+  .names::before { inset: 0 53% 0 0; background: linear-gradient(90deg, #b9c8c6 86%, #b9c8c600); }
+  .js .lock { left: 73%; }
+}
+.sound { display: none; }
+.glass.open .sound { position: absolute; z-index: 3; top: 4px; right: 4px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #0d283018; color: var(--ink); }
+.sound:hover { background: #0d283033; }
+.sound svg { width: 24px; }
+.sound[aria-pressed=false] .on, .sound[aria-pressed=true] .off { display: none; }
+@media (min-aspect-ratio: 1/1) { .glass.open .sound { inset: auto auto 14px 14px; } }
+.sill { height: 26px; background: linear-gradient(#e2b27c, #a76a37 12%, #7b4722 44%, #4c2711 86%, #2f1709); box-shadow: 0 8px 18px #0d283033; position: relative; }
+
+section { padding-block: clamp(34px, 6vw, 76px); }
+h2 { font-size: clamp(31px, 4.6vw, 46px); }
+h2 .ml { display: block; margin-bottom: 4px; font-weight: 400; font-size: .66em; line-height: 1.4; color: var(--sari); }
+
+/* The invitation */
+.invite { text-align: center; }
+.invite .story { max-width: 46ch; margin: 14px auto 0; text-wrap: pretty; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 720px; margin: 28px auto 0; }
+.pair h3 { font: 400 clamp(42px, 6vw, 62px)/1 Sacramento, cursive; color: var(--sari); }
+.pair p { line-height: 1.4; }
+.pair span { display: block; color: var(--soft); }
+.plan { margin-top: 28px; padding: 20px 18px; border-radius: 10px; background: linear-gradient(#f1f6f5cc, #f1f6f5cc), url(/*@tiny*/) center/cover; box-shadow: inset 0 0 0 1px #fff; }
+.plan h3 { font-size: 25px; }
+.plan h3 .ml { font-weight: 400; font-size: 22px; margin-right: 8px; }
+.plan ul { display: grid; gap: 14px; margin-top: 14px; }
+.plan li { display: grid; grid-template-columns: 74px 1fr; gap: 0 14px; align-items: center; text-align: left; font-size: 17px; line-height: 1.35; }
+.plan svg { grid-row: 1/3; width: 74px; stroke: #16353ddb; }
+.plan b { align-self: end; } .plan span { align-self: start; }
+@media (min-width: 720px) { .plan { padding: 34px 34px 32px; } .plan ul { grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 20px; } .plan li { display: block; text-align: center; } .plan b, .plan li span { display: block; } .plan svg { width: 104px; margin: 0 auto 8px; } }
+
+/* The three days, each a wet window */
+.days { background: var(--night); color: #e4eeec; --focus: #ffcf86; }
+.days h2 .ml { color: #ffc673; }
+.days header { position: relative; margin-bottom: 20px; }
+.left { position: absolute; right: 0; top: -4px; line-height: 1.2; }
+.left b { font-size: 34px; color: #ffc673; font-variant-numeric: tabular-nums; }
+.panes { display: grid; gap: 24px; }
+.pane { padding: 9px; background: linear-gradient(100deg, #6e3f1f, #8d5529 30%, #5d3318 70%, #7a4722); box-shadow: inset 0 0 0 1px #c08a54, 0 10px 26px #0007; }
+.pane img { width: 100%; height: auto; aspect-ratio: 760/352; object-fit: cover; object-position: 50% 62%; box-shadow: 0 0 0 2px #35190a; }
+.day h3 { margin-top: 14px; font-size: 27px; }
+.day h3 .ml { display: inline-block; font-weight: 400; font-size: 21px; color: #ffc673; margin-left: 8px; }
+.day time { display: block; margin-top: 2px; font-weight: 700; }
+.links { display: flex; gap: 10px; margin-top: 12px; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border: 1.5px solid #ffc673; border-radius: 22px; color: #ffdca3; text-decoration: none; }
+.links a:hover { background: #ffc673; color: var(--night); }
+@media (min-width: 720px) { .left { top: auto; bottom: 4px; } .panes { grid-template-columns: repeat(3, 1fr); gap: 26px; } .pane img { aspect-ratio: 760/436; } }
+
+/* The reply: open an umbrella for everyone who is coming */
+.reply .lead { max-width: 44ch; margin-top: 10px; }
+form { display: grid; gap: 22px; margin-top: 22px; }
+legend, .name > span { display: block; margin-bottom: 8px; font-weight: 700; }
+.name input { width: 100%; min-height: 52px; padding: 8px 14px; border: 1.5px solid #6f8a8c; border-radius: 6px; background: #f6faf9; }
+.kuda { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); padding: 10px 8px 6px; border-radius: 8px; background: linear-gradient(#0c202666, #0c202699), url(/*@ground*/) center/cover; color: #fff; }
+.kuda label { position: relative; display: grid; justify-items: center; padding: 4px 2px 5px; font-weight: 700; line-height: 1.2; cursor: pointer; border-radius: 8px; }
+.kuda .u { width: min(100%, 96px); transform: rotate(-80deg) scale(.36); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); filter: drop-shadow(0 5px 5px #000a); }
+.kuda label:hover .u { transform: rotate(-60deg) scale(.46); }
+.kuda label:has(:checked) .u, .kuda label:has(~ label :checked) .u { transform: none; }
+.kuda input, .picks input, .no input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.kuda label:has(:focus-visible), .picks label:has(:focus-visible), .no:has(:focus-visible) { outline: 3px solid #ffc673; outline-offset: -2px; }
+.picks label:has(:focus-visible), .no:has(:focus-visible) { outline-color: var(--focus); outline-offset: 2px; }
+.picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.picks label, .no { position: relative; display: grid; place-content: center; min-height: 62px; padding: 6px 4px; border: 1.5px solid #6f8a8c; border-radius: 6px; background: #f6faf9; text-align: center; line-height: 1.25; cursor: pointer; }
+.picks small { font-size: 15px; }
+.no { min-height: 48px; margin-top: 8px; }
+.picks label:has(:checked), .no:has(:checked) { background: var(--ink); border-color: var(--ink); color: #fff; }
+form button { min-height: 58px; border: 0; border-radius: 6px; background: var(--sari); color: #fff; font-weight: 700; font-size: 20px; }
+form button:hover { background: #7b0f27; }
+legend.hush { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.send { display: grid; }
+@media (min-width: 720px) { .kuda { grid-template-columns: repeat(6, 1fr); padding: 26px 20px 18px; } .kuda .u { width: min(100%, 132px); } form { grid-template-columns: 1fr 1fr; gap: 26px 34px; } form fieldset:first-of-type, form .send { grid-column: 1/-1; } }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js'); if (location.hash === '#open') document.documentElement.classList.add('open');</script>
+<header class="hero">
+  <canvas id="glass" aria-hidden="true"></canvas>
+  <div class="gate">
+    <div class="names">
+      <p class="ml" lang="ml">മഴക്കാലത്ത് ഒരു കല്യാണം</p>
+      <h1><span data-finger=".05" data-drips="1">Meenakshi</span> <span class="and" data-finger=".05" data-drips="0">&amp;</span> <span data-finger=".05" data-drips="1">Kiran</span></h1>
+      <p class="when"><time datetime="2027-06-20">Sunday 20 June 2027</time><br>Ottapalam, Palakkad</p>
+    </div>
+    <div id="couple" role="img" aria-label="Seen through a rainy window at dusk: Meenakshi in a red sari with jasmine in her hair and Kiran in a mundu, from behind, walking to a lamp-lit Kerala house under one black umbrella."></div>
+  </div>
+  <button class="lock" type="button"><span class="ml" lang="ml">ചില്ല് തുടയ്ക്കൂ</span>Wipe the glass</button>
+  <button class="sound" type="button" aria-pressed="false" aria-label="Rain sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z" fill="currentColor"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+</header>
+<div class="sill"></div>
+
+<main>
+<section class="invite"><div class="wrap">
+  <h2><span class="ml" lang="ml">മഴയാണെങ്കിലും വരണം</span>Come even if it rains</h2>
+  <p class="story">They met at Ottapalam station in June 2022, in a downpour, with one umbrella between them. Five monsoons later they are getting married, and both families want you there.</p>
+  <div class="pair">
+    <div><h3>Meenakshi</h3><p>daughter of Sudha and Raghunathan<span>Ottapalam</span></p></div>
+    <div><h3>Kiran</h3><p>son of Beena and Mohanan<span>Kozhikode</span></p></div>
+  </div>
+  <div class="plan">
+    <h3><span class="ml" lang="ml">മഴ പെയ്താൽ</span> If it pours</h3>
+    <ul>
+      <li><!--@dKuda--><b>Umbrellas at the gate</b><span>A hundred of them. Take one, leave it at the door.</span></li>
+      <li><!--@dWalk--><b>A covered walk</b><span>All the way from the car park to the hall.</span></li>
+      <li><!--@dKaapi--><b>Hot chukku kaapi</b><span>With pazham pori, as soon as you come in.</span></li>
+      <li><!--@dTrain--><b>Coming by train?</b><span>Tell us which one and a car will be at the station.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="days"><div class="wrap">
+  <header><h2><span class="ml" lang="ml">മൂന്ന് ദിവസം</span>Three days in June</h2><p class="left" data-countdown-box><b data-countdown="2027-06-20T10:30+05:30">--</b> days to go</p></header>
+  <div class="panes">
+    <article class="day"><div class="pane"><img src="../cards/rain-eve.jpg" width="760" height="436" loading="lazy" alt="A glass of hot tea and a plate of pazham pori on a verandah rail, with rain on the window."></div>
+      <h3>The evening before <span class="ml" lang="ml">തലേന്ന്</span></h3>
+      <time datetime="2027-06-19T17:30+05:30">Saturday 19 June, 5:30 pm</time>Tea, old rain songs and dinner at Meenakshi’s house, Ottapalam
+      <p class="links"><a href="https://maps.google.com/?q=Ottapalam">Map</a><a data-start="2027-06-19T17:30+05:30" data-end="2027-06-19T22:00+05:30" data-title="The evening before: Meenakshi and Kiran" data-place="Ottapalam, Palakkad">Calendar</a></p></article>
+    <article class="day"><div class="pane"><img src="../cards/rain-wed.jpg" width="760" height="436" loading="lazy" alt="Two flower garlands hanging in a bright doorway hung with jasmine, seen through a wet window."></div>
+      <h3>The wedding <span class="ml" lang="ml">വിവാഹം</span></h3>
+      <time datetime="2027-06-20T10:30+05:30">Sunday 20 June, 10:30 am</time>In the hall beside Meenakshi’s house, Ottapalam. Lunch from 12:15.
+      <p class="links"><a href="https://maps.google.com/?q=Ottapalam">Map</a><a data-start="2027-06-20T10:30+05:30" data-end="2027-06-20T14:30+05:30" data-title="Wedding: Meenakshi and Kiran" data-place="Ottapalam, Palakkad">Calendar</a></p></article>
+    <article class="day"><div class="pane"><img src="../cards/rain-city.jpg" width="760" height="436" loading="lazy" alt="An autorickshaw with its headlight on in a wet Kozhikode street at night, seen through a wet window."></div>
+      <h3>The reception <span class="ml" lang="ml">സ്വീകരണം</span></h3>
+      <time datetime="2027-06-27T18:30+05:30">Sunday 27 June, 6:30 pm</time>Dinner with Kiran’s family, Kozhikode
+      <p class="links"><a href="https://maps.google.com/?q=Kozhikode">Map</a><a data-start="2027-06-27T18:30+05:30" data-end="2027-06-27T22:00+05:30" data-title="Reception: Meenakshi and Kiran" data-place="Kozhikode">Calendar</a></p></article>
+  </div>
+</div></section>
+
+<section class="reply" id="reply"><div class="wrap">
+  <h2><span class="ml" lang="ml">കുട ഞങ്ങൾ കരുതാം</span>How many umbrellas shall we keep?</h2>
+  <p class="lead">Open one for each person coming. Please reply by Sunday 30 May 2027.</p>
+  <form data-rsvp="Meenakshi and Kiran, 20 June 2027" data-phone="">
+    <fieldset><legend class="hush">How many people are coming</legend><div class="kuda">
+      <label><!--@u1-->1<input type="radio" name="Umbrellas" value="1" required></label><label><!--@u2-->2<input type="radio" name="Umbrellas" value="2"></label><label><!--@u3-->3<input type="radio" name="Umbrellas" value="3"></label><label><!--@u4-->4<input type="radio" name="Umbrellas" value="4"></label><label><!--@u5-->5<input type="radio" name="Umbrellas" value="5"></label><label><!--@u6-->6 or more<input type="radio" name="Umbrellas" value="6 or more"></label>
+    </div><label class="no">Sorry, we cannot come<input type="radio" name="Umbrellas" value="Sorry, we cannot come"></label></fieldset>
+    <label class="name"><span>Your name</span><input type="text" name="Name" autocomplete="name" required></label>
+    <fieldset><legend>Coming on</legend><div class="picks">
+      <label>Saturday<small>Evening before</small><input type="checkbox" name="Coming on" value="Saturday, the evening before"></label>
+      <label>Sunday<small>Wedding</small><input type="checkbox" name="Coming on" value="Sunday, the wedding"></label>
+      <label>27 June<small>Reception</small><input type="checkbox" name="Coming on" value="27 June, the reception"></label>
+    </div></fieldset>
+    <div class="send"><button>Reply on WhatsApp</button><p role="status"></p></div>
+  </form>
+</div></section>
+</main>
+
+<footer><p class="sample">A sample invitation. The people and dates are invented. <a href="../">See all cards</a></p></footer>
+<script type="module" src="../card.js"></script>
+<script type="module" src="../cards/rain.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+// Security-print line work for the lottery ticket.
+const T = Math.PI * 2, n1 = v => +v.toFixed(1);
+// Closed curve through points, smooth (quadratics through midpoints).
+const loop = p => { const m = (a, b) => [n1((a[0] + b[0]) / 2), n1((a[1] + b[1]) / 2)]; let d = 'M' + m(p.at(-1), p[0]); p.forEach((q, i) => { d += 'Q' + q.map(n1) + ' ' + m(q, p[(i + 1) % p.length]); }); return d + 'Z'; };
+// One wavy loop, repeated at small turns, weaves itself into a ring.
+const ring = (r, amp, n, phases, width, per = 6) => { const p = []; for (let i = 0; i < n * per; i++) { const t = i / (n * per) * T, q = r * (1 + amp * Math.sin(n * t)); p.push([q * Math.cos(t), q * Math.sin(t)]); } const id = `r${r}`; return `<path id="${id}" stroke-width="${width}" d="${loop(p)}"/>` + Array.from({ length: phases - 1 }, (_, k) => `<use href="#${id}" transform="rotate(${+((k + 1) / phases * 360 / n).toFixed(3)})"/>`).join(''); };
+const rosette = `<svg class="ros" viewBox="-200 -206 400 412" aria-hidden="true"><defs><linearGradient id="iris" gradientUnits="userSpaceOnUse" x1="-190" y1="-120" x2="190" y2="130"><stop stop-color="#e4007c"/><stop offset=".3" stop-color="#ff7a00"/><stop offset=".55" stop-color="#0a9b53"/><stop offset=".8" stop-color="#0077c8"/><stop offset="1" stop-color="#6a1fb0"/></linearGradient></defs><g fill="none" stroke="url(#iris)" transform="scale(1 1.03)">${ring(178, .095, 20, 9, .8)}${ring(163, .05, 40, 5, .7, 5)}${ring(152, .02, 60, 3, .9, 4)}</g></svg>`;
+// A tile of interlaced waves; painted through a mask so the ink can change colour across the paper.
+const weave = (() => { const w = 108, h = 44; let d = ''; for (let k = 0; k < 9; k++) { const a = 21 * Math.cos(k / 9 * Math.PI), ph = k / 9 * Math.PI, y = x => h / 2 + a * Math.sin(x / w * T + ph * .35), s = w / 8; d += `M0 ${n1(y(0))}`; for (let i = 1; i <= 8; i++) { const x0 = (i - 1) * s, x1 = i * s, g = x => a * T / w * Math.cos(x / w * T + ph * .35); d += `C${n1(x0 + s / 3)} ${n1(y(x0) + g(x0) * s / 3)} ${n1(x1 - s / 3)} ${n1(y(x1) - g(x1) * s / 3)} ${n1(x1)} ${n1(y(x1))}`; } }
+  return `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'><path d='${d}' fill='none' stroke='#000' stroke-width='.6'/></svg>`)}")`; })();
+const rays = `<svg class="rays" viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="${Array.from({ length: 28 }, (_, i) => { const a = i / 28 * T, b = a + T / 56; return `M0 0L${n1(1000 * Math.cos(a))} ${n1(1000 * Math.sin(a))}L${n1(1000 * Math.cos(b))} ${n1(1000 * Math.sin(b))}Z`; }).join('')}" fill="#ffb51a"/></svg>`;
+const strip = Array.from({ length: 31 }, (_, i) => i % 10).join('<br>');
+const wheels = [['05', 'ദിവസം', 'Day'], ['09', 'മാസം', 'Month'], ['27', 'വർഷം', 'Year']].map(([d, ml, en]) => `<div>${[...d].map(n => `<i class="w" style="--d:${n}"><b>${strip}</b></i>`).join('')}<span>${en}</span></div>`).join('');
+const micro = 'GOPIKA SANAL KOLLAM 05 09 2027 '.repeat(14);
+export default { rosette, weave, rays, wheels, micro };
