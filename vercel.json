@@ -1,4 +1,15 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null
+  "framework": null,
+  "rewrites": [
+    { "source": "/hindu", "destination": "/cards/tharavad.html" },
+    { "source": "/general", "destination": "/cards/kayal.html" },
+    { "source": "/funny", "destination": "/cards/bus.html" },
+    { "source": "/game", "destination": "/cards/boat.html" },
+    { "source": "/christian", "destination": "/cards/church.html" },
+    { "source": "/nikah", "destination": "/cards/nikah.html" },
+    { "source": "/rain", "destination": "/cards/rain.html" },
+    { "source": "/lottery", "destination": "/cards/lottery.html" },
+    { "source": "/luxury", "destination": "/cards/mirror.html" }
+  ]
 }

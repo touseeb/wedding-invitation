@@ -1,0 +1,24 @@
+# Only finished pages go online. The other cards are unfinished.
+/*
+!/vercel.json
+!/index.html
+!/card.css
+!/card.js
+!/cards
+!/covers
+/cards/*
+!/cards/tharavad.html
+!/cards/kayal.html
+!/cards/bus.html
+!/cards/boat.html
+!/cards/boat.js
+!/cards/church.html
+!/cards/nikah.html
+!/cards/rain.html
+!/cards/rain.js
+!/cards/rain-*.jpg
+!/cards/lottery.html
+!/cards/lottery.js
+!/cards/lottery-*.webp
+!/cards/mirror.html
+!/cards/mirror.js
