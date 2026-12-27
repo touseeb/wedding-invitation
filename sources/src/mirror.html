@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ila and Arun, 23 January 2028, Aranmula</title>
+<meta name="description" content="A private invitation to the wedding of Ila and Arun.">
+<meta property="og:title" content="Ila and Arun">
+<meta property="og:description" content="A private invitation. 23 January 2028, Aranmula.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ekalyanam.vercel.app/covers/mirror.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a0509">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%235d0a13'/><circle cx='16' cy='16' r='9' fill='%23e6dccb' stroke='%23c99a55' stroke-width='1.5'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400&family=Pinyon+Script&family=Ysabeau:wght@1..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../card.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root { --metal: #e9dfcf; --red: #5d0a13; --focus: #f3d9a6; --m: min(84vw, 39.5svh); --name: clamp(46px, min(26.5vw, 11.9svh), 190px); }
+html { background: #2a0509; }
+body { background: var(--red); color: var(--metal); font: 330 19px/1.5 Ysabeau, "Gill Sans", Optima, sans-serif; -webkit-font-smoothing: antialiased; }
+.card a { color: inherit; }
+.card { position: relative; display: grid; min-height: 100svh; overflow: hidden; text-align: center; }
+.card > * { grid-area: 1/1; min-width: 0; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* The guest's name, as a calligrapher would add it by hand. It stays while the mirror turns. */
+.for { position: relative; z-index: 2; align-self: start; justify-self: center; width: min(700px, 100% - 44px); padding-top: max(3.4svh, env(safe-area-inset-top)); pointer-events: none; }
+.for .ml { display: block; font: 400 15px/1.6 Manjari, sans-serif; }
+.guest { display: block; width: max-content; margin: auto; padding: 0 .3em; font: 400 clamp(29px, min(9.4vw, 5.4svh), 50px)/1.4 "Pinyon Script", "Snell Roundhand", cursive; white-space: nowrap; }
+.long { --m: min(74vw, 33svh); } .long .guest { width: auto; padding: 0 6px; font-size: clamp(26px, min(8vw, 4.6svh), 40px); line-height: 1.15; padding-bottom: 5px; white-space: normal; text-wrap: balance; }
+
+/* Front: her name, the mirror, his name. */
+.front { position: relative; display: grid; grid-template-rows: auto auto auto auto auto; align-content: space-between; justify-items: center; height: max(100svh, 520px); padding: var(--head, 104px) 20px max(2.6svh, 14px); }
+h1 { display: contents; font: inherit; }
+.n { font-size: var(--name); font-weight: 90; line-height: .95; letter-spacing: .035em; margin-right: -.035em; text-transform: uppercase; white-space: nowrap; }
+.mirror { display: block; width: var(--m); aspect-ratio: 1; border-radius: 50%; cursor: pointer; }
+.mirror svg { display: block; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 34% 26%, #fffaf0, #e6dac7 42%, #a58c78 78%, #6e4a3f); box-shadow: 0 0 0 calc(var(--m) * .024) #c99a55, 0 14px 40px #0008; fill: none; stroke: #6a0b14; stroke-width: 6.4; stroke-linecap: round; stroke-linejoin: round; }
+.gl .mirror svg { visibility: hidden; }
+.date { font-size: clamp(17px, 2.5svh, 21px); line-height: 1.35; }
+.turn, .again { min-height: 48px; padding: 0 22px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.turn span, .again span { padding-bottom: 5px; background: linear-gradient(currentColor, currentColor) 50% 100%/100% 1px no-repeat; transition: background-size .5s cubic-bezier(.2, .7, .2, 1); } .turn:hover span, .again:hover span { background-size: 0 1px; }
+
+/* Back: the mirror on its edge is the rule above the words. */
+.reverse { position: relative; display: grid; justify-items: center; align-content: start; gap: clamp(13px, 2.3svh, 24px); padding: var(--head, 104px) 26px 20px; }
+.edge { width: min(74vw, 520px); height: clamp(18px, 4svh, 40px); }
+html:not(.gl) .edge { height: 5px; border-radius: 3px; background: linear-gradient(90deg, #7d5a33, #f4dcae 45%, #a87c45); }
+.ask { max-width: 25em; text-wrap: balance; }
+.when { font-weight: 90; font-size: clamp(44px, min(13.6vw, 8svh), 92px); line-height: 1.12; } .when small { display: block; font-weight: 330; font-size: 19px; line-height: 1.45; }
+.few { max-width: 22em; text-wrap: balance; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: min(400px, 100%); margin-top: 4px; }
+form button { min-height: 54px; padding: 0 8px; border: 1px solid var(--metal); border-radius: 27px; background: none; color: inherit; font: 420 clamp(16px, 4.7vw, 19px)/1 Ysabeau, sans-serif; cursor: pointer; transition: background .25s, color .25s; } form button.yes, form button:hover { background: var(--metal); color: var(--red); } form button.yes:hover { background: #fff; }
+form p { grid-column: 1/-1; font-size: 17px; } form a { display: inline-block; padding: 10px 2px; text-underline-offset: 5px; text-decoration-thickness: 1px; } [role=status]:empty { display: none; }
+
+/* Turning, and the arrival of the type: each letter is drawn from nothing to a hairline. */
+.js .reverse { opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
+.js.turned .reverse { opacity: 1; visibility: visible; transition: opacity .8s .75s, visibility 0s; }
+.front > *, h1 > .n { transition: opacity .45s; } .turned .front { visibility: hidden; transition: visibility 0s .45s; } .turned .front > :not(h1), .turned .n { opacity: 0; }
+.js:not(.ready) .n, .js:not(.ready) .date, .js:not(.ready) .turn, .js:not(.ready) .for > * { opacity: 0; }
+.n i { display: inline-block; font-style: normal; }
+.ready .n i { animation: draw 1.9s calc(var(--i) * .11s) cubic-bezier(.2, .6, .2, 1) backwards; }
+@keyframes draw { from { font-weight: 1; opacity: 0; transform: translateY(.16em); } 45% { opacity: 1; } }
+.ready .for > * { animation: arrive 1.6s .9s backwards; } .ready .guest { animation: write 2.2s 1.2s cubic-bezier(.45, .1, .4, 1) backwards; } .ready .date { animation: arrive 1.4s 1.7s backwards; } .ready .turn { animation: arrive 1.4s 2.2s backwards; }
+@keyframes arrive { from { opacity: 0; } } @keyframes write { from { clip-path: inset(-60% 100% -60% -10%); } to { clip-path: inset(-60% -10% -60% -10%); } }
+html:not(.gl).ready .mirror path { stroke-dasharray: 1; animation: cut 2.4s .3s ease-in-out backwards; } @keyframes cut { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+html:not(.js) .guest { width: auto; white-space: normal; line-height: 1.3; text-wrap: balance; } html:not(.js) .front { height: auto; row-gap: 20px; } html:not(.js) .reverse { grid-row: 2; padding-top: 10px; } html:not(.js) :is(.turn, .again, form) { display: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Wide: the names stand either side and the mirror joins them. */
+@media (min-width: 760px) and (min-aspect-ratio: 1/1) {
+  :root, .long { --name: min(9.3vw, 25svh); --m: min(35vw, 56svh); }
+  body { font-size: 21px; }
+  .front { grid-template: 1fr auto auto/1fr auto 1fr; column-gap: min(3.4vw, 54px); align-content: stretch; align-items: center; height: max(100svh, 380px); padding-inline: 2vw; }
+  .front .mirror { grid-area: 1/2; width: var(--m); } .n:first-child { grid-area: 1/1; justify-self: end; } .n:last-child { grid-area: 1/3; justify-self: start; } .date { grid-area: 2/2; } .turn { grid-area: 3/2; }
+  .when small { font-size: 21px; } .reverse { gap: clamp(8px, 1.9svh, 22px); }
+}
+@media (max-height: 480px) and (min-width: 600px) { .for { padding-top: 8px; } .for .ml { display: none; } :root, .long { --m: 45svh; } }
+</style>
+</head>
+<body>
+<main class="card">
+  <canvas aria-hidden="true"></canvas>
+  <p class="for"><span class="ml" lang="ml">സ്നേഹാദരങ്ങളോടെ</span> <span class="guest">Dr and Mrs Rajan Menon</span></p>
+  <section class="front">
+    <h1><span class="n" aria-label="Ila"><i style="--i:0">I</i><i style="--i:1">l</i><i style="--i:2">a</i></span>
+      <span class="mirror" role="img" aria-label="and. Their names, ഇള and അരുൺ, are engraved on an Aranmula metal mirror."><svg viewBox="-512 -512 1024 1024"><!--@strokes--></svg></span>
+      <span class="n" aria-label="Arun"><i style="--i:3">A</i><i style="--i:4">r</i><i style="--i:5">u</i><i style="--i:6">n</i></span></h1>
+    <p class="date">23 January 2028<br>Aranmula</p>
+    <button class="turn" type="button"><span>Turn the mirror</span></button>
+  </section>
+  <section class="reverse" aria-label="The invitation">
+    <div class="edge"></div>
+    <p class="ask">Leela and Mohan Varma, with Radha and Suresh Kurup, ask you to the wedding of Ila and Arun.</p>
+    <p class="when"><small>Sunday</small>23 January<small>2028, half past ten in the morning</small></p>
+    <p class="few">Aranmula, beside the Pampa.<br>The address comes after your reply.</p>
+    <p class="few">We have asked sixty people.<br><span class="seats">You are two of them.</span></p>
+    <form data-rsvp="Ila and Arun, 23 January 2028" data-phone="">
+      <input type="hidden" name="Name"><input type="hidden" name="Reply"><input type="hidden" name="Seats">
+      <button class="yes" value="We will come">We will come</button><button value="We cannot come">We cannot come</button>
+      <p>Please reply by 19 December 2027. <a data-title="The wedding of Ila and Arun" data-start="2028-01-23T10:30:00+05:30" data-end="2028-01-23T14:00:00+05:30" data-place="Aranmula, Kerala">Add to calendar</a></p>
+      <p role="status"></p>
+    </form>
+    <button class="again" type="button"><span>Turn back</span></button>
+  </section>
+</main>
+<footer class="sample">A sample invitation. The people and dates are invented. <a href="../">See all cards</a></footer>
+<script type="module" src="../card.js"></script>
+<script type="module" src="../cards/mirror.js" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

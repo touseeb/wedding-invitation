@@ -1,0 +1,2 @@
+import pw from '/home/touseeb/Desktop/motion-reel-kit/node_modules/playwright-core/index.js';
+const b=await pw.chromium.launch({executablePath:process.env.HOME+'/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell'});const p=await b.newPage({viewport:{width:2700,height:900}});await p.goto('file://'+process.argv[2],{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);await p.screenshot({path:process.argv[3],fullPage:true});await b.close();

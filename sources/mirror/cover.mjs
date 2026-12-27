@@ -1,0 +1,6 @@
+// node cover.mjs : the picture for the home page and for shared links, without any guest's name
+import pw from '/home/touseeb/Desktop/motion-reel-kit/node_modules/playwright-core/index.js';import {fileURLToPath} from 'node:url';
+const b=await pw.chromium.launch({executablePath:process.env.HOME+'/.cache/ms-playwright/chromium_headless_shell-1259/chrome-headless-shell-linux64/chrome-headless-shell',args:['--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']});
+const p=await b.newPage({viewport:{width:1200,height:630},reducedMotion:'reduce'});await p.goto('http://localhost:4173/cards/mirror.html',{waitUntil:'networkidle'});
+await p.addStyleTag({content:'.for,.turn,.sample{display:none!important}.front{padding:0 24px!important;height:630px!important;grid-template-rows:1fr!important}:root{--m:400px!important;--name:124px!important}.date{position:fixed;bottom:26px;left:0;right:0;font-size:24px!important}.date br{display:none}.date::first-line{letter-spacing:.02em}'});
+await p.evaluate(()=>{document.querySelector('.date').innerHTML='23 January 2028, Aranmula'});await p.waitForTimeout(700);await p.screenshot({path:fileURLToPath(new URL('../../covers/mirror.jpg',import.meta.url)),type:'jpeg',quality:88});await b.close();
